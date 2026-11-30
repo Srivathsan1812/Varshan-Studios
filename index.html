@@ -8,70 +8,137 @@
 <style>
 :root{--blue:#0a47e8;--navy:#0b1437;--page:#fff;--soft:#f5f7fb;--text:#0b1437;--mute:#5d6680;--line:#e3e8f2;--card:#fff;--red:#d70015;--redbg:#fff1f0;--redline:#ffd1cc;--green:#14602b;--greenbg:#eaf7ee;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{height:100%;-webkit-text-size-adjust:100%}
+html{height:100%;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
 b{font-weight:600}
 .wrap{max-width:1080px;margin:0 auto;padding:0 14px}
 
-/* HERO with animated background */
-.hero{position:relative;border-radius:0 0 28px 28px;color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 56px;background:linear-gradient(180deg,#0a3bd0 0%,#1f66e0 55%,#5f9fea 100%);overflow:hidden}
-.hero-canvas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.float-card{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;backdrop-filter:blur(4px);animation:floatCard linear infinite}
-.float-card:nth-child(1){width:90px;height:56px;top:10%;left:-5%;animation-duration:22s;animation-delay:0s}
-.float-card:nth-child(2){width:70px;height:44px;top:60%;left:110%;animation-duration:28s;animation-delay:-8s}
-.float-card:nth-child(3){width:110px;height:64px;top:30%;left:105%;animation-duration:25s;animation-delay:-14s}
-.float-card:nth-child(4){width:60px;height:38px;top:80%;left:-8%;animation-duration:30s;animation-delay:-5s}
-@keyframes floatCard{0%{transform:translateX(0) rotate(0deg)}100%{transform:translateX(-140vw) rotate(15deg)}}
-.float-num{position:absolute;font-weight:700;font-size:14px;color:rgba(255,255,255,.12);animation:floatNum linear infinite;white-space:nowrap}
-.float-num:nth-child(5){top:20%;left:120%;animation-duration:18s;animation-delay:-3s}
-.float-num:nth-child(6){top:70%;left:-10%;animation-duration:24s;animation-delay:-10s}
-.float-num:nth-child(7){top:45%;left:115%;animation-duration:20s;animation-delay:-7s}
+/* ============================================================
+   HERO — white animations on blue
+   ============================================================ */
+.hero{position:relative;border-radius:0 0 28px 28px;color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 56px;background:linear-gradient(180deg,#0a3bd0 0%,#1f66e0 55%,#5f9fea 100%);overflow:hidden;isolation:isolate}
+
+/* faint grid behind text */
+.hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+}
+.hero-canvas{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+
+/* large visible floating cards */
+.float-card{position:absolute;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:18px;animation:floatCard linear infinite;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.float-card::before{content:"";position:absolute;top:8px;left:8px;right:8px;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
+.float-card::after{content:"";position:absolute;top:18px;left:8px;width:50%;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.fc1{width:120px;height:74px;top:8%;left:-10%;animation-duration:24s}
+.fc2{width:96px;height:60px;top:58%;left:108%;animation-duration:30s;animation-delay:-9s}
+.fc3{width:140px;height:86px;top:32%;left:112%;animation-duration:27s;animation-delay:-16s}
+.fc4{width:82px;height:52px;top:78%;left:-14%;animation-duration:33s;animation-delay:-5s}
+.fc5{width:110px;height:68px;top:14%;left:120%;animation-duration:28s;animation-delay:-20s}
+@keyframes floatCard{0%{transform:translateX(0) rotate(-4deg)}100%{transform:translateX(-140vw) rotate(8deg)}}
+
+/* solid numbers */
+.float-num{position:absolute;font-weight:800;font-size:22px;color:#fff;opacity:.9;animation:floatNum linear infinite;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.15);letter-spacing:-.02em}
+.fn1{top:22%;left:120%;animation-duration:19s;animation-delay:-3s}
+.fn2{top:70%;left:-12%;animation-duration:25s;animation-delay:-11s}
+.fn3{top:44%;left:116%;animation-duration:21s;animation-delay:-7s}
+.fn4{top:86%;left:118%;animation-duration:23s;animation-delay:-15s}
 @keyframes floatNum{0%{transform:translateX(0)}100%{transform:translateX(-150vw)}}
-.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo-wrap{display:flex;align-items:center;gap:10px}
-.logo-img{height:32px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2))}
-.logo-text{font-weight:700;font-size:18px;letter-spacing:-.01em;text-shadow:0 2px 8px rgba(0,0,0,.15)}
+
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
+.logo-wrap{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.logo-img{height:30px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2))}
+.logo-text{font-weight:700;font-size:17px;letter-spacing:-.01em;text-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
 .logo-glow{animation:logoPulse 3s ease-in-out infinite}
 @keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(255,255,255,.3))}50%{filter:drop-shadow(0 0 14px rgba(255,255,255,.7))}}
 
-/* Glowing hiring badge */
-.eyebrow-glow{position:relative;display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:9px 18px;border-radius:999px;color:#fff;margin-bottom:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);overflow:hidden;animation:glowPulse 2.5s ease-in-out infinite}
-.eyebrow-glow::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.4),transparent 30%);animation:spinGlow 4s linear infinite;z-index:-1}
-.eyebrow-glow::after{content:"";position:absolute;inset:1px;border-radius:999px;background:rgba(10,59,208,.6);z-index:-1}
-@keyframes spinGlow{to{transform:rotate(360deg)}}
-@keyframes glowPulse{0%,100%{box-shadow:0 0 12px rgba(255,255,255,.3),0 0 30px rgba(10,71,232,.2)}50%{box-shadow:0 0 24px rgba(255,255,255,.6),0 0 50px rgba(10,71,232,.4)}}
+/* single-line nav */
+.nav-inline{display:flex;gap:6px;flex:0 0 auto;margin-left:auto}
+.nav-inline a{padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);transition:background .2s}
+.nav-inline a:active{background:rgba(255,255,255,.3)}
 
-.copy{position:relative;z-index:2;text-align:center;padding:36px 0 4px}
+.copy{position:relative;z-index:2;text-align:center;padding:40px 0 4px}
+
+/* Glassier Hiring now */
+.eyebrow-glow{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px;border-radius:999px;color:#fff;margin-bottom:22px;
+  background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 8px 24px rgba(10,71,232,.35),0 0 30px rgba(255,255,255,.3);
+  overflow:hidden;
+  animation:glowPulse 2.6s ease-in-out infinite;
+}
+.eyebrow-glow::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.eyebrow-glow::after{content:"";position:absolute;inset:1px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0));pointer-events:none}
+@keyframes shine{0%{left:-60%}55%{left:130%}100%{left:130%}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 8px 24px rgba(10,71,232,.35),0 0 30px rgba(255,255,255,.3)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 8px 30px rgba(10,71,232,.45),0 0 50px rgba(255,255,255,.55)}}
+.eyebrow-glow .dot{width:8px;height:8px;border-radius:50%;background:#4dff9a;box-shadow:0 0 10px #4dff9a;animation:dotPulse 1.4s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
 h1{font-weight:600;font-size:clamp(34px,9vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0}
 .lead{max-width:560px;margin:16px auto 0;font-size:17px;color:rgba(255,255,255,.92)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
 .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
 
-/* Nav */
-.nav-scroll{position:relative;z-index:2;display:flex;gap:6px;padding:10px 2px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.nav-scroll::-webkit-scrollbar{display:none}
-.nav-scroll a{flex:0 0 auto;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);transition:background .2s}
-.nav-scroll a:active{background:rgba(255,255,255,.3)}
-
-/* SECTIONS with clear separation */
-section{padding:56px 0 0;position:relative}
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section{padding:56px 0 0;position:relative;overflow:hidden}
 section+section::before{content:"";display:block;width:60px;height:4px;border-radius:2px;background:var(--soft);margin:0 auto 48px}
-h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;text-align:center}
-.sub{color:var(--mute);font-size:16px;max-width:600px;margin:0 auto 24px;text-align:center;padding:0 4px}
-.box{max-width:820px;margin:0 auto}
+h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;text-align:center;position:relative;z-index:2}
+.sub{color:var(--mute);font-size:16px;max-width:600px;margin:0 auto 24px;text-align:center;padding:0 4px;position:relative;z-index:2}
+.box{max-width:820px;margin:0 auto;position:relative;z-index:2}
 
-/* MODERN FACTS CARDS (separated) */
-.facts-grid{display:grid;grid-template-columns:1fr;gap:10px}
-.fact-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px;transition:border-color .2s,box-shadow .2s}
-.fact-card:active{border-color:#c9d6f5;box-shadow:0 2px 12px rgba(10,71,232,.08)}
-.fact-card .fc-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-.fact-card .fc-value{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
-.fact-card .fc-detail{font-size:14px;color:var(--mute);margin-top:4px;line-height:1.45}
-.fact-card .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+/* About section blue animations on white */
+.about-canvas{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blue-float{position:absolute;background:rgba(10,71,232,.08);border:1px solid rgba(10,71,232,.18);border-radius:16px;animation:blueFloat linear infinite}
+.blue-float::before{content:"";position:absolute;top:7px;left:7px;right:7px;height:3px;border-radius:2px;background:rgba(10,71,232,.35)}
+.bf1{width:100px;height:62px;top:6%;left:-8%;animation-duration:26s}
+.bf2{width:80px;height:50px;top:62%;left:106%;animation-duration:32s;animation-delay:-10s}
+.bf3{width:120px;height:74px;top:30%;left:110%;animation-duration:29s;animation-delay:-18s}
+.bf4{width:70px;height:44px;top:82%;left:-10%;animation-duration:34s;animation-delay:-6s}
+@keyframes blueFloat{0%{transform:translateX(0) rotate(-3deg)}100%{transform:translateX(-140vw) rotate(6deg)}}
+.blue-word{position:absolute;font-weight:800;font-size:20px;color:rgba(10,71,232,.12);animation:blueWord linear infinite;white-space:nowrap;letter-spacing:-.02em}
+.bw1{top:18%;left:118%;animation-duration:22s;animation-delay:-4s}
+.bw2{top:72%;left:-10%;animation-duration:28s;animation-delay:-12s}
+.bw3{top:46%;left:114%;animation-duration:24s;animation-delay:-8s}
+@keyframes blueWord{0%{transform:translateX(0)}100%{transform:translateX(-150vw)}}
+
+/* ============================================================
+   FACT CARDS — square, icon-led
+   ============================================================ */
+.facts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.fact-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;min-height:140px;transition:border-color .2s,box-shadow .2s,transform .15s;overflow:hidden}
+.fact-card:active{transform:scale(.985)}
+.fact-card::after{content:"";position:absolute;top:0;right:0;width:64px;height:64px;background:radial-gradient(circle at top right,rgba(10,71,232,.08),transparent 70%);border-radius:0 20px 0 0;pointer-events:none}
+.fc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--blue)}
+.fc-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fact-card .fc-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.fact-card .fc-value{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text)}
+.fact-card .fc-detail{font-size:12px;color:var(--mute);line-height:1.4;margin-top:auto}
+.fact-card .tag{display:inline-block;font-size:10px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:1px}
 .tag.g{background:var(--greenbg);color:var(--green)}
 .tag.r{background:var(--redbg);color:var(--red)}
+.tag.b{background:#eaf0ff;color:var(--blue)}
+/* Feature cards span full width */
+.fact-card.feature{grid-column:span 2;flex-direction:row;align-items:center;gap:14px;min-height:96px;padding:16px 18px}
+.fact-card.feature .fc-icon{width:54px;height:54px;border-radius:16px}
+.fact-card.feature .fc-icon svg{width:28px;height:28px}
+.fact-card.feature .fc-body{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.fact-card.feature .fc-value{font-size:20px}
+/* Color variants */
+.fact-card.c-blue .fc-icon{background:#eaf0ff;color:var(--blue)}
+.fact-card.c-green .fc-icon{background:var(--greenbg);color:var(--green)}
+.fact-card.c-red .fc-icon{background:var(--redbg);color:var(--red)}
+.fact-card.c-purple .fc-icon{background:#f2ecff;color:#6b3fd4}
+.fact-card.c-amber .fc-icon{background:#fff6e6;color:#b26a00}
+.fact-card.c-teal .fc-icon{background:#e4f7f5;color:#0d7a72}
 
-/* FLOW */
+/* ============================================================
+   FLOW / FORM
+   ============================================================ */
 .flow{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .bar{height:6px;background:var(--soft)}
 .bar i{display:block;height:100%;background:var(--blue);transition:width .5s ease}
@@ -108,7 +175,7 @@ h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing
 .hide{display:none}
 .form{margin-top:16px}
 .form label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-.form label em{font-style:normal;font-size:11px;color:var(--red);margin-left:6px;letter-spacing:.02em}
+.form label em{font-style:normal;font-size:11px;color:var(--mute);margin-left:6px;letter-spacing:.02em}
 .form input,.step textarea{width:100%;background:#fff;color:var(--text);border:2px solid #c9d6f5;border-radius:14px;padding:15px 16px;font-size:16px;font-family:inherit}
 .form input:focus,.step textarea:focus{outline:none;border-color:var(--blue)}
 .step textarea{width:calc(100% - 32px);background:var(--soft);resize:vertical}
@@ -123,35 +190,67 @@ h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing
 .done h3{font-size:23px;margin:0 0 6px}
 .done p{color:var(--mute);margin:0 0 14px;font-size:15px}
 .hint{color:var(--mute);font-size:14px;margin:10px 16px 0;text-align:center}
-.lk{display:none}
-.lk.on{display:block}
 
-/* TRAINING / PENDING */
-.cols{display:grid;grid-template-columns:1fr;gap:10px}
-.col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.col .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.col b{display:block;font-size:22px;letter-spacing:-.02em;margin:4px 0 2px}
-.col p{margin:0;color:var(--mute);font-size:15px}
+/* ============================================================
+   TRAINING — square icon cards
+   ============================================================ */
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.col{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;min-height:140px;overflow:hidden}
+.col::after{content:"";position:absolute;top:0;right:0;width:64px;height:64px;background:radial-gradient(circle at top right,rgba(10,71,232,.08),transparent 70%);border-radius:0 20px 0 0;pointer-events:none}
+.col .fc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--blue)}
+.col .fc-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.col .k{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.col b{font-size:18px;letter-spacing:-.02em;line-height:1.2}
+.col p{margin:auto 0 0;color:var(--mute);font-size:12px;line-height:1.4}
+.col.c-blue .fc-icon{background:#eaf0ff;color:var(--blue)}
+.col.c-green .fc-icon{background:var(--greenbg);color:var(--green)}
+.col.c-amber .fc-icon{background:#fff6e6;color:#b26a00}
 .note{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .note p{margin:0;font-size:15px}
 .note p+p{margin-top:8px}
-.pend{display:grid;gap:8px}
-.pi{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.pi b{font-size:16px}
-.pi small{display:block;color:var(--mute);font-size:14px;font-weight:400}
-.pi em{font-style:normal;font-size:12px;font-weight:600;color:var(--blue);background:var(--soft);border-radius:999px;padding:6px 12px;white-space:nowrap;align-self:flex-start}
 
-/* INTERACTIVE FAQ */
+/* ============================================================
+   PENDING — colorful expandable cards
+   ============================================================ */
+.pend{display:grid;gap:10px}
+.pending-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.pending-card.open{border-color:#c9d6f5;box-shadow:0 4px 18px rgba(10,71,232,.08)}
+.pending-head{display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer;user-select:none}
+.pending-head .fc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.pending-head .fc-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pending-title{flex:1;min-width:0}
+.pending-title b{display:block;font-size:16px;letter-spacing:-.01em}
+.pending-title small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
+.pending-toggle{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:18px;line-height:1;transition:transform .25s ease}
+.pending-card.open .pending-toggle{transform:rotate(45deg)}
+.pending-body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s ease;padding:0 16px}
+.pending-card.open .pending-body{max-height:300px;padding:0 16px 16px}
+.pending-body p{margin:0;color:var(--mute);font-size:14px;line-height:1.5;padding-left:58px}
+.pending-body p b{color:var(--text)}
+.pending-card.c-blue .fc-icon{background:#eaf0ff;color:var(--blue)}
+.pending-card.c-green .fc-icon{background:var(--greenbg);color:var(--green)}
+.pending-card.c-amber .fc-icon{background:#fff6e6;color:#b26a00}
+.pending-card.c-red .fc-icon{background:var(--redbg);color:var(--red)}
+.pending-card.c-teal .fc-icon{background:#e4f7f5;color:#0d7a72}
+
+/* ============================================================
+   ASK YOUR QUESTIONS (FAQ)
+   ============================================================ */
+.ask-intro{background:linear-gradient(160deg,#eaf0ff,#f5f7fb);border:1px solid #d6e0fb;border-radius:20px;padding:20px;text-align:center;margin-bottom:18px}
+.ask-intro p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.ask-intro a{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;box-shadow:0 6px 16px rgba(10,71,232,.25)}
+.ask-intro a:active{transform:scale(.98)}
+.fg{margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);padding:0 2px}
 .faq-item{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
 .faq-item.open{border-color:#c9d6f5;box-shadow:0 2px 12px rgba(10,71,232,.06)}
-.faq-q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;font-weight:600;font-size:16px;list-style:none;user-select:none}
-.faq-q::after{content:"+";color:var(--blue);font-size:22px;line-height:1;flex:none;transition:transform .25s ease,content .2s}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;font-weight:600;font-size:16px;user-select:none}
+.faq-q::after{content:"+";color:var(--blue);font-size:22px;line-height:1;flex:none;transition:transform .25s ease}
 .faq-item.open .faq-q::after{content:"–"}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s ease;padding:0 18px}
 .faq-item.open .faq-a{max-height:400px;padding:0 18px 16px}
 .faq-a p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
 .faq-a p b{color:var(--text)}
-.fg{margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);padding:0 2px}
+.faq-a p.sub-ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}
 
 .go{max-width:820px;margin:52px auto 0;border-radius:22px;background:var(--soft);border:1px solid var(--line);color:var(--text);padding:32px 20px;text-align:center}
 .go p{margin:0 auto;max-width:520px;font-size:16px;color:var(--mute)}
@@ -161,49 +260,44 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
 .rv.in{opacity:1;transform:none}
 .step:not(.hide){animation:sf .4s ease both}
 @keyframes sf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.step:not(.hide){animation:none}.opt,.cta{transition:none}.float-card,.float-num,.eyebrow-glow::before,.logo-glow{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.step:not(.hide){animation:none}.opt,.cta{transition:none}.float-card,.float-num,.blue-float,.blue-word,.eyebrow-glow::before,.logo-glow,.eyebrow-glow .dot{animation:none}}
 
 @media (min-width:600px){
 .wrap{padding:0 20px}
 .hero{border-radius:0 0 32px 32px;padding:20px 28px 64px}
 .copy{padding:64px 0 8px}
-.facts-grid{grid-template-columns:repeat(2,1fr)}
+.facts-grid{grid-template-columns:repeat(3,1fr)}
+.cols{grid-template-columns:repeat(3,1fr)}
 .opts{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.cols{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.pi{flex-direction:row;justify-content:space-between;align-items:center}
 .sticky-cta{position:static;margin:16px 20px 0!important}
 .st>i{width:38px;height:38px}
 .step>*:not(.q){margin-left:20px;margin-right:20px}
 .step textarea{width:calc(100% - 40px)}
 .sum dl{grid-template-columns:auto 1fr;gap:6px 16px}
-.fact-card{padding:20px 22px}
 }
-@media (min-width:900px){h1{font-size:clamp(48px,6vw,80px)}.facts-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){h1{font-size:clamp(48px,6vw,80px)}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="hero" id="home">
+  <div class="hero-grid"></div>
   <div class="hero-canvas">
-    <div class="float-card"></div><div class="float-card"></div><div class="float-card"></div><div class="float-card"></div>
-    <div class="float-num">12,847</div><div class="float-num">98.6%</div><div class="float-num">$3.2M</div>
+    <div class="float-card fc1"></div><div class="float-card fc2"></div><div class="float-card fc3"></div><div class="float-card fc4"></div><div class="float-card fc5"></div>
+    <div class="float-num fn1">12,847</div><div class="float-num fn2">98.6%</div><div class="float-num fn3">$3.2M</div><div class="float-num fn4">+240</div>
   </div>
   <div class="top">
     <div class="logo-wrap">
-      <!-- Replace src with your actual logo file -->
       <img src="your-logo.png" alt="Varshan Studios" class="logo-img logo-glow" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
       <span class="logo-text" style="display:none">Varshan Studios</span>
     </div>
+    <nav class="nav-inline" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#steps">How it works</a>
+    </nav>
   </div>
-  <nav class="nav-scroll" aria-label="Main navigation">
-    <a href="#about">About</a>
-    <a href="#steps">How it works</a>
-    <a href="#training" class="lk" data-sec="training">Training</a>
-    <a href="#pending" class="lk" data-sec="pending">To be shared</a>
-    <a href="#faq" class="lk" data-sec="faq">FAQ</a>
-  </nav>
   <div class="copy">
-    <span class="eyebrow-glow">Hiring now</span>
+    <span class="eyebrow-glow"><span class="dot"></span>Hiring now</span>
     <h1>Internships that<br>build real skills</h1>
     <p class="lead">A free, unpaid 3-month internship in Animation, VFX, SFX and Blender. Learn first, then work on real projects with our team.</p>
     <div class="chips"><span>3 months</span><span>No fees</span><span>Free online training</span><span>Office optional</span></div>
@@ -211,17 +305,38 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
 </header>
 
 <section id="about">
+  <div class="about-canvas">
+    <div class="blue-float bf1"></div><div class="blue-float bf2"></div><div class="blue-float bf3"></div><div class="blue-float bf4"></div>
+    <div class="blue-word bw1">CREATE</div><div class="blue-word bw2">ANIMATE</div><div class="blue-word bw3">BLENDER</div>
+  </div>
   <h2>About the internship</h2>
   <p class="sub">Everything you need to know, in plain words.</p>
   <div class="box">
     <div class="facts-grid">
-      <div class="fact-card"><div class="fc-label">Duration</div><div class="fc-value">3 months</div><div class="fc-detail">You work with us for three months on real projects.</div></div>
-      <div class="fact-card"><div class="fc-label">Cost to you</div><div class="fc-value">Free <span class="tag g">No fees</span></div><div class="fc-detail">We never ask you to pay anything to join.</div></div>
-      <div class="fact-card"><div class="fc-label">Pay</div><div class="fc-value">Unpaid <span class="tag r">No stipend</span></div><div class="fc-detail">This is a learning internship. There is no salary.</div></div>
-      <div class="fact-card"><div class="fc-label">What you'll learn</div><div class="fc-value">Animation, VFX, SFX, Blender</div><div class="fc-detail">Pick the area you like most.</div></div>
-      <div class="fact-card"><div class="fc-label">Where</div><div class="fc-value">Office or online</div><div class="fc-detail">Coming to the office is your choice. You can work from home.</div></div>
-      <div class="fact-card"><div class="fc-label">Training</div><div class="fc-value">Free, online</div><div class="fc-detail">We teach you the software before the real work starts.</div></div>
-      <div class="fact-card"><div class="fc-label">Commitment</div><div class="fc-value">3-month agreement</div><div class="fc-detail">After training, you agree to work with us for 3 months. Please be sure before you say yes.</div></div>
+      <div class="fact-card feature c-blue">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="fc-body"><div class="fc-label">Duration</div><div class="fc-value">3 months <span class="tag b">Extendable</span></div><div class="fc-detail">Extendable based on your work and fit.</div></div>
+      </div>
+      <div class="fact-card c-green">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="fc-label">Cost to you</div><div class="fc-value">Free</div><div class="fc-detail">No fees, ever.</div>
+      </div>
+      <div class="fact-card c-red">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <div class="fc-label">Pay</div><div class="fc-value">Unpaid</div><div class="fc-detail">Learning first, no stipend.</div>
+      </div>
+      <div class="fact-card c-purple">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div>
+        <div class="fc-label">What you'll learn</div><div class="fc-value">Animation, VFX, SFX, Blender</div><div class="fc-detail">Pick your favorite.</div>
+      </div>
+      <div class="fact-card c-teal">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <div class="fc-label">Where</div><div class="fc-value">Online or office</div><div class="fc-detail">Office visits are optional.</div>
+      </div>
+      <div class="fact-card c-amber">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M9 20l3-4 3 4"/></svg></div>
+        <div class="fc-label">Training</div><div class="fc-value">Free, online</div><div class="fc-detail">We teach you first.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -259,7 +374,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
         <label for="nm">Your name <em>required</em></label>
         <input id="nm" name="name" type="text" placeholder="Type your full name" autocomplete="name" required>
         <div id="pfw"><label for="pf">Link to your portfolio <em>optional</em></label>
-        <input id="pf" name="portfolio_url" type="text" placeholder="Paste a link to your work (if you have one)"></div>
+        <input id="pf" name="portfolio_url" type="text" placeholder="Paste a link if you have one"></div>
         <div class="sum"><div class="sh">Your details (what we receive)</div><dl id="dl"></dl></div>
         <p class="err hide" id="er"></p>
         <div class="sticky-cta"><button type="submit" class="cta">Submit my interest</button></div>
@@ -281,44 +396,91 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
   <p class="sub">Learn the software with our team, step by step.</p>
   <div class="box">
     <div class="cols">
-      <div class="col"><span class="k">Cost</span><b>Free</b><p>No fees to join.</p></div>
-      <div class="col"><span class="k">Where</span><b>Online</b><p>Join from anywhere.</p></div>
-      <div class="col"><span class="k">Date and time</span><b>To be shared</b><p>We will message you soon.</p></div>
+      <div class="col c-green">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <span class="k">Cost</span><b>Free</b><p>No fees to join.</p>
+      </div>
+      <div class="col c-blue">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <span class="k">Where</span><b>Online</b><p>Join from anywhere.</p>
+      </div>
+      <div class="col c-amber">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div>
+        <span class="k">Date and time</span><b>To be shared</b><p>We will message you soon.</p>
+      </div>
     </div>
-    <div class="note"><p><b>Already have experience?</b> You get a short training.</p><p><b>Complete beginner?</b> We start from zero and teach you everything.</p></div>
-    <div class="note"><p>We pick a time when <b>everyone is free</b>, so nobody misses out.</p><p>Once you are selected, we send you the <b>start date and training link</b> directly.</p></div>
+    <div class="note"><p><b>Already have experience?</b> You get a short training on the software you're interested in.</p><p><b>Complete beginner?</b> We start from zero and teach you everything — the training is fully online and completely free.</p></div>
   </div>
 </section>
 
 <section id="pending" class="lk" data-sec="pending">
   <h2>Details we will share soon</h2>
-  <p class="sub">These are not decided yet. As soon as they are, we will message you directly.</p>
+  <p class="sub">Tap any card to learn more. These are not decided yet — we'll message you directly.</p>
   <div class="box pend">
-    <div class="pi"><div><b>Office location</b><small>Only needed if you choose to come in.</small></div><em>Not decided yet</em></div>
-    <div class="pi"><div><b>Working hours</b><small>The hours you will be working each day.</small></div><em>Not decided yet</em></div>
-    <div class="pi"><div><b>Start date</b><small>The day your internship begins.</small></div><em>Not decided yet</em></div>
-    <div class="pi"><div><b>Training date and time</b><small>When the online training takes place.</small></div><em>Not decided yet</em></div>
-    <div class="pi"><div><b>Training link</b><small>The link to join the online training.</small></div><em>Shared once selected</em></div>
+    <div class="pending-card c-blue">
+      <div class="pending-head">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <div class="pending-title"><b>Office location</b><small>Only needed if you choose to come in.</small></div>
+        <div class="pending-toggle">+</div>
+      </div>
+      <div class="pending-body"><p>We haven't finalized an office space yet. <b>You do not need to come in</b> — the internship can be fully online. If you'd prefer to visit, we'll share the address once it's confirmed.</p></div>
+    </div>
+    <div class="pending-card c-amber">
+      <div class="pending-head">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="pending-title"><b>Working hours</b><small>The hours you will work each day.</small></div>
+        <div class="pending-toggle">+</div>
+      </div>
+      <div class="pending-body"><p>Hours will be flexible and agreed with you before you start. We'll share the exact schedule along with your training date.</p></div>
+    </div>
+    <div class="pending-card c-green">
+      <div class="pending-head">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div>
+        <div class="pending-title"><b>Start date</b><small>The day your internship begins.</small></div>
+        <div class="pending-toggle">+</div>
+      </div>
+      <div class="pending-body"><p>We'll confirm your start date once training is complete and we've matched you with a team project.</p></div>
+    </div>
+    <div class="pending-card c-red">
+      <div class="pending-head">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M9 20l3-4 3 4"/></svg></div>
+        <div class="pending-title"><b>Training date and time</b><small>When the online training takes place.</small></div>
+        <div class="pending-toggle">+</div>
+      </div>
+      <div class="pending-body"><p>We pick a time when everyone is free so nobody misses out. You'll receive the slot by message once we've grouped the batch.</p></div>
+    </div>
+    <div class="pending-card c-teal">
+      <div class="pending-head">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>
+        <div class="pending-title"><b>Training link</b><small>The link to join the online training.</small></div>
+        <div class="pending-toggle">+</div>
+      </div>
+      <div class="pending-body"><p>The training link is <b>sent only to selected candidates</b> — never posted publicly. Keep an eye on the message thread you used to apply.</p></div>
+    </div>
   </div>
 </section>
 
 <section id="faq" class="lk" data-sec="faq">
-  <h2>Questions, answered</h2>
-  <p class="sub">Short, clear answers to what people ask most.</p>
+  <h2>Ask your questions</h2>
+  <p class="sub">Tap a question to see the answer. Short, clear, and honest.</p>
   <div class="box">
+    <div class="ask-intro">
+      <p>Still curious about something? Message us and we'll reply personally.</p>
+      <a href="#steps">Ask your question</a>
+    </div>
     <div class="fg">Money</div>
-    <div class="faq-item"><div class="faq-q">Do I have to pay anything to join?</div><div class="faq-a"><p><b>No.</b> Joining and the training are completely free.</p></div></div>
-    <div class="faq-item"><div class="faq-q">Will I be paid?</div><div class="faq-a"><p><b>No.</b> This is an unpaid internship. There is no salary or stipend.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Do I have to pay anything to join?</div><div class="faq-a"><p><b>No.</b> Joining and the training are completely free. The training is fully online, so you don't pay for travel or materials either.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Will I be paid?</div><div class="faq-a"><p><b>No.</b> This is an unpaid learning internship — no salary or stipend.</p></div></div>
     <div class="fg">Experience</div>
-    <div class="faq-item"><div class="faq-q">Do I need experience?</div><div class="faq-a"><p><b>No.</b> If you have some experience, you get a short training. If you are a beginner, we teach you from zero.</p></div></div>
-    <div class="faq-item"><div class="faq-q">What should I send if I have experience?</div><div class="faq-a"><p>Your portfolio if you have one: any projects, practice work or samples that show what you can do. It is optional but helpful.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Do I need experience?</div><div class="faq-a"><p><b>No.</b> If you're a complete beginner, we train you from zero — and it's free.</p><p class="sub-ans">If you already have experience, you get a short training on the software you're interested in.</p></div></div>
+    <div class="faq-item"><div class="faq-q">What should I send if I have experience?</div><div class="faq-a"><p>Your portfolio if you have one. It's <b>optional</b> but helps us place you faster.</p></div></div>
     <div class="fg">Commitment</div>
-    <div class="faq-item"><div class="faq-q">What is the 3-month bond?</div><div class="faq-a"><p>After you attend the training, you agree to work with us for <b>3 months</b>. Please be comfortable with this before you confirm.</p></div></div>
-    <div class="faq-item"><div class="faq-q">How long is the internship?</div><div class="faq-a"><p>3 months.</p></div></div>
-    <div class="fg">Place and time</div>
-    <div class="faq-item"><div class="faq-q">Do I have to come to the office?</div><div class="faq-a"><p><b>No.</b> Coming to the office is optional. You can work online.</p></div></div>
-    <div class="faq-item"><div class="faq-q">When does the training happen?</div><div class="faq-a"><p>The date and time are not fixed yet. We will choose a time when everyone is free and message you.</p></div></div>
-    <div class="faq-item"><div class="faq-q">When will I get the start date and training link?</div><div class="faq-a"><p>Once you are selected, we send both to you directly.</p></div></div>
+    <div class="faq-item"><div class="faq-q">What is the 3-month bond?</div><div class="faq-a"><p>After training you agree to work with us for <b>3 months</b>. Please be comfortable with this before confirming.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Can the internship be extended?</div><div class="faq-a"><p>Yes. The base is <b>3 months</b>, and it can be extended based on your work and fit.</p></div></div>
+    <div class="fg">Placement &amp; time</div>
+    <div class="faq-item"><div class="faq-q">Do I have to come to the office?</div><div class="faq-a"><p><b>No.</b> It's fully online — office visits are optional.</p></div></div>
+    <div class="faq-item"><div class="faq-q">When does training happen?</div><div class="faq-a"><p>Date and time aren't fixed yet. We'll pick a slot when everyone is free and message you.</p></div></div>
+    <div class="faq-item"><div class="faq-q">How do I know whether I was selected?</div><div class="faq-a"><p>We'll message you <b>within a week</b> of your submission with a yes or no. If you don't hear back in 7 days, reply to our message and we'll confirm.</p></div></div>
   </div>
 </section>
 
@@ -332,20 +494,18 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
 <script>
 /* ============================================================
    GOOGLE SHEETS SETUP
-   1. Create a Google Sheet with headers: Timestamp, Name, Experience,
-      Field, Portfolio, BondAcknowledged
-   2. Extensions > Apps Script, paste the doPost code from the
-      instructions below the script
-   3. Deploy > New deployment > Web app
-      - Execute as: Me
-      - Who has access: Anyone
-   4. Copy the Web app URL and paste it below
+   Sheet columns (row 1 headers, order matters):
+   A: Timestamp | B: Name | C: Experience | D: Field of Interest
+   E: Portfolio | F: Bond Acknowledged
+   No serial numbers — rows are sortable/deletable.
+   1. Extensions > Apps Script, paste doPost (bottom of file)
+   2. Deploy > New deployment > Web app > Execute as: Me, Access: Anyone
+   3. Paste the Web App URL below
    ============================================================ */
-var SUBMIT_URL=''; // <-- PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+var SUBMIT_URL=''; // <-- PASTE GOOGLE APPS SCRIPT WEB APP URL HERE
 
 var D={experience:'',field_of_interest:''},$=function(i){return document.getElementById(i)};
 
-/* Step navigation */
 function show(n){
   [1,2,3,4].forEach(function(i){$('s'+i).classList.toggle('hide',i!==n)});
   $('pb').style.width=Math.min(n,3)*33.3+'%';
@@ -354,12 +514,11 @@ function show(n){
   if(flow){var r=flow.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight){flow.scrollIntoView({behavior:'smooth',block:'start'})}}
 }
 
-/* UNLOCK: training/pending/faq only after step 4 (submission complete) */
+/* Unlock training/pending/faq ONLY after submission (step 4 visible) */
 function unlock(){
-  var showSections = D.experience && D.field_of_interest && $('s4').classList.contains('hide')===false;
+  var done = D.experience && D.field_of_interest && !$('s4').classList.contains('hide');
   document.querySelectorAll('[data-sec]').forEach(function(el){
-    var sec = el.dataset.sec;
-    el.classList.toggle('on', showSections);
+    el.classList.toggle('on', done);
   });
 }
 
@@ -367,7 +526,7 @@ function pick(sel,key,btn){
   document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-checked',b===btn)});
   D[key]=btn.dataset.x||btn.dataset.f;
 }
-document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){pick('[data-x]','experience',b);$('n1').disabled=false;unlock()}});
+document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){pick('[data-x]','experience',b);$('n1').disabled=false}});
 document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){pick('[data-f]','field_of_interest',b);$('n2').disabled=false}});
 document.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){show(+b.dataset.b);unlock()}});
 
@@ -377,7 +536,7 @@ function data(){
     name:$('nm').value.trim(),
     experience:D.experience,
     field_of_interest:D.field_of_interest,
-    portfolio_url:e?$('pf').value.trim():'',
+    portfolio_url:$('pf').value.trim(),
     bond_agreement_acknowledged:!e,
     submitted_at:new Date().toISOString()
   };
@@ -385,8 +544,8 @@ function data(){
 function sum(){
   var d=data(),e=d.experience==='experienced',
       r=[['Name',d.name||'Not entered yet'],['Experience',e?'Has experience':'Beginner'],['Field of interest',d.field_of_interest]];
-  if(e)r.push(['Portfolio',d.portfolio_url||'Not provided (optional)']);
-  else r.push(['Bond agreement','Will be signed after training']);
+  r.push(['Portfolio',d.portfolio_url||'Not provided (optional)']);
+  if(!e)r.push(['Bond agreement','Will be signed after training']);
   $('dl').innerHTML=r.map(function(x){return '<div><dt>'+x[0]+'</dt><dd></dd></div>'}).join('');
   [].forEach.call($('dl').querySelectorAll('dd'),function(el,i){el.textContent=r[i][1]});
 }
@@ -407,10 +566,9 @@ $('n2').onclick=function(){
   ]):st([
     ['Show your interest','You chose '+F+'. That is all we need to start.',1],
     ['Tell us what you like','Your field of interest: '+F+'.',1],
-    ['Join the training','We invite you to a training session.',0,3]
+    ['Join the training','We invite you to a free online training session.',0,3]
   ]);
   $('bond').classList.toggle('hide',e);
-  $('pfw').classList.toggle('hide',!e);
   sum();
   show(3);
 };
@@ -433,18 +591,12 @@ $('fm').onsubmit=function(ev){
     var btn=ev.target.querySelector('button[type="submit"]');
     btn.disabled=true;btn.textContent='Submitting...';
     fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
-      .then(function(){
-        $('dm').textContent='We received your details. We will message you with the next steps.';
-        btn.disabled=false;btn.textContent='Submit my interest';
-      })
-      .catch(function(){
-        $('dm').textContent='We could not send it automatically. Please copy the message below and reply to our message with it.';
-        btn.disabled=false;btn.textContent='Submit my interest';
-      });
+      .then(function(){$('dm').textContent='We received your details. We will message you with the next steps.';btn.disabled=false;btn.textContent='Submit my interest'})
+      .catch(function(){$('dm').textContent='We could not send it automatically. Please copy the message below and reply to our message with it.';btn.disabled=false;btn.textContent='Submit my interest'});
   }
 
   show(4);
-  unlock(); // NOW unlock pending/training/faq
+  unlock();
 };
 
 $('cp').onclick=function(){
@@ -455,19 +607,27 @@ $('cp').onclick=function(){
   $('ch').textContent=ok?'Copied. Now reply to our message with it.':'Please select the message above and copy it.';
 };
 
-/* Interactive FAQ accordion */
+/* FAQ accordion */
 document.querySelectorAll('.faq-q').forEach(function(q){
   q.addEventListener('click',function(){
-    var item=this.parentElement;
-    var wasOpen=item.classList.contains('open');
+    var item=this.parentElement, wasOpen=item.classList.contains('open');
     document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open')});
     if(!wasOpen)item.classList.add('open');
   });
 });
 
+/* Pending cards expand */
+document.querySelectorAll('.pending-head').forEach(function(h){
+  h.addEventListener('click',function(){
+    var card=this.parentElement, wasOpen=card.classList.contains('open');
+    document.querySelectorAll('.pending-card.open').forEach(function(c){c.classList.remove('open')});
+    if(!wasOpen)card.classList.add('open');
+  });
+});
+
 /* Scroll reveal */
 (function(){
-  var sel='.eyebrow-glow,h1,.lead,.chips,section>h2,section>.sub,.fact-card,.flow,.col,.note,.pi,.fg,.faq-item,.go',
+  var sel='.eyebrow-glow,h1,.lead,.chips,section>h2,section>.sub,.fact-card,.flow,.col,.note,.pending-card,.fg,.faq-item,.ask-intro,.go',
       els=[].slice.call(document.querySelectorAll(sel));
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var io=new IntersectionObserver(function(es){
@@ -483,8 +643,7 @@ document.querySelectorAll('.faq-q').forEach(function(q){
 </script>
 
 <!-- ============================================================
-     GOOGLE APPS SCRIPT — paste this into your Sheet's Apps Script
-     (Extensions > Apps Script), then deploy as Web App.
+     APPS SCRIPT — paste into Extensions > Apps Script
      ============================================================
 function doPost(e) {
   try {
@@ -499,12 +658,10 @@ function doPost(e) {
       data.bond_agreement_acknowledged || ''
     ]);
     return ContentService.createTextOutput(JSON.stringify({result:'success'}))
-      .setMimeType(ContentService.MimeType.JSON)
-      .setHeader('Access-Control-Allow-Origin','*');
+      .setMimeType(ContentService.MimeType.JSON);
   } catch(err) {
     return ContentService.createTextOutput(JSON.stringify({result:'error',message:err.toString()}))
-      .setMimeType(ContentService.MimeType.JSON)
-      .setHeader('Access-Control-Allow-Origin','*');
+      .setMimeType(ContentService.MimeType.JSON);
   }
 }
 ============================================================ -->
