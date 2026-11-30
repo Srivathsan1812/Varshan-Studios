@@ -6,28 +6,17 @@
 <meta name="theme-color" content="#0a3bd0">
 <title>Varshan Studios Internship</title>
 <style>
-:root{--blue:#0a47e8;--navy:#0b1437;--page:#fff;--soft:#f5f7fb;--text:#0b1437;--mute:#5d6680;--line:#e3e8f2;--card:#fff;--red:#d70015;--redbg:#fff1f0;--redline:#ffd1cc;--green:#14602b;--greenbg:#eaf7ee;color-scheme:light}
+:root{--blue:#0a47e8;--navy:#0b1437;--page:#fff;--soft:#f5f7fb;--text:#0b1437;--mute:#5d6680;--line:#d8e0ef;--line-strong:#b9c6e4;--card:#fff;--red:#d70015;--redbg:#fff1f0;--redline:#ffd1cc;--green:#14602b;--greenbg:#eaf7ee;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{height:100%;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
 b{font-weight:600}
 .wrap{max-width:1080px;margin:0 auto;padding:0 14px}
 
-/* ============================================================
-   HERO — white animations on blue
-   ============================================================ */
+/* ============ HERO ============ */
 .hero{position:relative;border-radius:0 0 28px 28px;color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 56px;background:linear-gradient(180deg,#0a3bd0 0%,#1f66e0 55%,#5f9fea 100%);overflow:hidden;isolation:isolate}
-
-/* faint grid behind text */
-.hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
-  background-size:44px 44px;
-  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
-}
+.hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
 .hero-canvas{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-
-/* large visible floating cards */
 .float-card{position:absolute;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:18px;animation:floatCard linear infinite;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .float-card::before{content:"";position:absolute;top:8px;left:8px;right:8px;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
 .float-card::after{content:"";position:absolute;top:18px;left:8px;width:50%;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
@@ -37,61 +26,44 @@ b{font-weight:600}
 .fc4{width:82px;height:52px;top:78%;left:-14%;animation-duration:33s;animation-delay:-5s}
 .fc5{width:110px;height:68px;top:14%;left:120%;animation-duration:28s;animation-delay:-20s}
 @keyframes floatCard{0%{transform:translateX(0) rotate(-4deg)}100%{transform:translateX(-140vw) rotate(8deg)}}
-
-/* solid numbers */
 .float-num{position:absolute;font-weight:800;font-size:22px;color:#fff;opacity:.9;animation:floatNum linear infinite;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.15);letter-spacing:-.02em}
 .fn1{top:22%;left:120%;animation-duration:19s;animation-delay:-3s}
 .fn2{top:70%;left:-12%;animation-duration:25s;animation-delay:-11s}
 .fn3{top:44%;left:116%;animation-duration:21s;animation-delay:-7s}
 .fn4{top:86%;left:118%;animation-duration:23s;animation-delay:-15s}
 @keyframes floatNum{0%{transform:translateX(0)}100%{transform:translateX(-150vw)}}
-
 .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
 .logo-wrap{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .logo-img{height:30px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2))}
 .logo-text{font-weight:700;font-size:17px;letter-spacing:-.01em;text-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
 .logo-glow{animation:logoPulse 3s ease-in-out infinite}
 @keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(255,255,255,.3))}50%{filter:drop-shadow(0 0 14px rgba(255,255,255,.7))}}
-
-/* single-line nav */
 .nav-inline{display:flex;gap:6px;flex:0 0 auto;margin-left:auto}
 .nav-inline a{padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);transition:background .2s}
 .nav-inline a:active{background:rgba(255,255,255,.3)}
-
 .copy{position:relative;z-index:2;text-align:center;padding:40px 0 4px}
-
-/* Glassier Hiring now */
-.eyebrow-glow{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px;border-radius:999px;color:#fff;margin-bottom:22px;
-  background:rgba(255,255,255,.22);
-  border:1px solid rgba(255,255,255,.55);
-  backdrop-filter:blur(14px) saturate(140%);
-  -webkit-backdrop-filter:blur(14px) saturate(140%);
-  box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 8px 24px rgba(10,71,232,.35),0 0 30px rgba(255,255,255,.3);
-  overflow:hidden;
-  animation:glowPulse 2.6s ease-in-out infinite;
-}
+.eyebrow-glow{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px;border-radius:999px;color:#fff;margin-bottom:22px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 8px 24px rgba(10,71,232,.35),0 0 30px rgba(255,255,255,.3);overflow:hidden;animation:glowPulse 2.6s ease-in-out infinite}
 .eyebrow-glow::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
 .eyebrow-glow::after{content:"";position:absolute;inset:1px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0));pointer-events:none}
 @keyframes shine{0%{left:-60%}55%{left:130%}100%{left:130%}}
 @keyframes glowPulse{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 8px 24px rgba(10,71,232,.35),0 0 30px rgba(255,255,255,.3)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 8px 30px rgba(10,71,232,.45),0 0 50px rgba(255,255,255,.55)}}
 .eyebrow-glow .dot{width:8px;height:8px;border-radius:50%;background:#4dff9a;box-shadow:0 0 10px #4dff9a;animation:dotPulse 1.4s ease-in-out infinite}
 @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-
 h1{font-weight:600;font-size:clamp(34px,9vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0}
 .lead{max-width:560px;margin:16px auto 0;font-size:17px;color:rgba(255,255,255,.92)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
 .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
 
-/* ============================================================
-   SECTIONS
-   ============================================================ */
+/* ============ SECTIONS ============ */
 section{padding:56px 0 0;position:relative;overflow:hidden}
 section+section::before{content:"";display:block;width:60px;height:4px;border-radius:2px;background:var(--soft);margin:0 auto 48px}
 h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;text-align:center;position:relative;z-index:2}
 .sub{color:var(--mute);font-size:16px;max-width:600px;margin:0 auto 24px;text-align:center;padding:0 4px;position:relative;z-index:2}
 .box{max-width:820px;margin:0 auto;position:relative;z-index:2}
+.lk{display:none}
+.lk.on{display:block}
 
-/* About section blue animations on white */
+/* About animations */
 .about-canvas{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .blue-float{position:absolute;background:rgba(10,71,232,.08);border:1px solid rgba(10,71,232,.18);border-radius:16px;animation:blueFloat linear infinite}
 .blue-float::before{content:"";position:absolute;top:7px;left:7px;right:7px;height:3px;border-radius:2px;background:rgba(10,71,232,.35)}
@@ -104,42 +76,43 @@ h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing
 .bw1{top:18%;left:118%;animation-duration:22s;animation-delay:-4s}
 .bw2{top:72%;left:-10%;animation-duration:28s;animation-delay:-12s}
 .bw3{top:46%;left:114%;animation-duration:24s;animation-delay:-8s}
+.bw4{top:58%;left:110%;animation-duration:26s;animation-delay:-16s}
 @keyframes blueWord{0%{transform:translateX(0)}100%{transform:translateX(-150vw)}}
 
-/* ============================================================
-   FACT CARDS — square, icon-led
-   ============================================================ */
+/* ============ FACT CARDS ============ */
 .facts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.fact-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;min-height:140px;transition:border-color .2s,box-shadow .2s,transform .15s;overflow:hidden}
+.fact-card{position:relative;background:rgba(255,255,255,.72);border:1.5px solid var(--line-strong);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;min-height:140px;overflow:hidden;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 18px rgba(11,20,55,.06);transition:transform .15s,box-shadow .2s}
 .fact-card:active{transform:scale(.985)}
-.fact-card::after{content:"";position:absolute;top:0;right:0;width:64px;height:64px;background:radial-gradient(circle at top right,rgba(10,71,232,.08),transparent 70%);border-radius:0 20px 0 0;pointer-events:none}
-.fc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--blue)}
+.fact-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+.fact-card::after{content:"";position:absolute;top:0;right:0;width:70px;height:70px;background:radial-gradient(circle at top right,rgba(10,71,232,.1),transparent 70%);border-radius:0 20px 0 0;pointer-events:none}
+.fc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--blue);border:1px solid rgba(255,255,255,.8);box-shadow:0 2px 6px rgba(11,20,55,.06)}
 .fc-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fact-card .fc-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .fact-card .fc-value{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text)}
 .fact-card .fc-detail{font-size:12px;color:var(--mute);line-height:1.4;margin-top:auto}
 .fact-card .tag{display:inline-block;font-size:10px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:1px}
 .tag.g{background:var(--greenbg);color:var(--green)}
-.tag.r{background:var(--redbg);color:var(--red)}
 .tag.b{background:#eaf0ff;color:var(--blue)}
-/* Feature cards span full width */
+.tag.r{background:var(--redbg);color:var(--red)}
 .fact-card.feature{grid-column:span 2;flex-direction:row;align-items:center;gap:14px;min-height:96px;padding:16px 18px}
 .fact-card.feature .fc-icon{width:54px;height:54px;border-radius:16px}
 .fact-card.feature .fc-icon svg{width:28px;height:28px}
 .fact-card.feature .fc-body{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .fact-card.feature .fc-value{font-size:20px}
-/* Color variants */
 .fact-card.c-blue .fc-icon{background:#eaf0ff;color:var(--blue)}
 .fact-card.c-green .fc-icon{background:var(--greenbg);color:var(--green)}
 .fact-card.c-red .fc-icon{background:var(--redbg);color:var(--red)}
 .fact-card.c-purple .fc-icon{background:#f2ecff;color:#6b3fd4}
 .fact-card.c-amber .fc-icon{background:#fff6e6;color:#b26a00}
 .fact-card.c-teal .fc-icon{background:#e4f7f5;color:#0d7a72}
+.fact-card.c-slate .fc-icon{background:#eef1f8;color:#4a5573}
+.fact-card.coming{background:rgba(245,247,251,.8);border-style:dashed;border-color:#c9d6f5}
+.fact-card.coming .fc-value{color:var(--blue)}
+.coming-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(10,71,232,.5);animation:comingPulse 1.8s ease-out infinite;margin-right:6px;vertical-align:1px}
+@keyframes comingPulse{0%{box-shadow:0 0 0 0 rgba(10,71,232,.5)}100%{box-shadow:0 0 0 12px rgba(10,71,232,0)}}
 
-/* ============================================================
-   FLOW / FORM
-   ============================================================ */
-.flow{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+/* ============ FLOW / FORM ============ */
+.flow{background:var(--card);border:1.5px solid var(--line-strong);border-radius:22px;overflow:hidden;box-shadow:0 6px 24px rgba(11,20,55,.06)}
 .bar{height:6px;background:var(--soft)}
 .bar i{display:block;height:100%;background:var(--blue);transition:width .5s ease}
 .step{padding:0 0 22px}
@@ -163,41 +136,23 @@ h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing
 .cta:active{transform:scale(.98)}
 .cta:disabled{background:#c9d2ea;box-shadow:none;cursor:not-allowed;opacity:.85}
 .back{display:block;margin-top:10px;background:none;border:0;color:var(--blue);font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;padding:10px 4px}
-.steps{display:grid;gap:10px}
-.st{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.st>i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
-.st b{display:block;font-size:16px;letter-spacing:-.01em}
-.st p{margin:2px 0 0;color:var(--mute);font-size:14px}
-.st .in{flex:1}
-.info{border-radius:16px;background:var(--redbg);border:1px solid var(--redline);padding:16px 18px;margin-top:12px}
-.info .t{color:var(--red);font-weight:700;font-size:14px;margin-bottom:4px}
-.info p{margin:0;font-size:15px}
-.hide{display:none}
-.form{margin-top:16px}
-.form label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-.form label em{font-style:normal;font-size:11px;color:var(--mute);margin-left:6px;letter-spacing:.02em}
-.form input,.step textarea{width:100%;background:#fff;color:var(--text);border:2px solid #c9d6f5;border-radius:14px;padding:15px 16px;font-size:16px;font-family:inherit}
-.form input:focus,.step textarea:focus{outline:none;border-color:var(--blue)}
-.step textarea{width:calc(100% - 32px);background:var(--soft);resize:vertical}
-.sum{margin-top:16px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.sh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-.sum dl{margin:0;display:grid;grid-template-columns:1fr;gap:8px}
-.sum dt{color:var(--mute);font-size:13px}
-.sum dd{margin:0;font-weight:600;word-break:break-word;font-size:15px}
-.err{color:var(--red);font-weight:600;margin:12px 0 0;font-size:15px}
-.done{text-align:center}
-.ck{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:var(--green);color:#fff;font-size:30px;display:grid;place-items:center}
-.done h3{font-size:23px;margin:0 0 6px}
-.done p{color:var(--mute);margin:0 0 14px;font-size:15px}
-.hint{color:var(--mute);font-size:14px;margin:10px 16px 0;text-align:center}
 
-/* ============================================================
-   TRAINING — square icon cards
-   ============================================================ */
+/* Result message box (replaces form) */
+.result-box{padding:0 16px}
+.result-card{background:linear-gradient(160deg,#eaf0ff,#f5f7fb);border:1.5px solid #c9d6f5;border-radius:20px;padding:24px 22px;text-align:center}
+.result-card .rc-icon{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:30px;box-shadow:0 6px 20px rgba(20,96,43,.3)}
+.result-card h3{font-size:22px;margin:0 0 10px;letter-spacing:-.02em;line-height:1.2}
+.result-card p{margin:0;color:var(--text);font-size:16px;line-height:1.55}
+.result-card p+p{margin-top:10px}
+.result-card .field-chip{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;margin:0 2px}
+.result-card .beginner-note{margin-top:14px;padding-top:14px;border-top:1px dashed #c9d6f5;font-size:14px;color:var(--mute)}
+
+/* ============ TRAINING ============ */
 .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.col{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;min-height:140px;overflow:hidden}
-.col::after{content:"";position:absolute;top:0;right:0;width:64px;height:64px;background:radial-gradient(circle at top right,rgba(10,71,232,.08),transparent 70%);border-radius:0 20px 0 0;pointer-events:none}
-.col .fc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--blue)}
+.col{position:relative;background:rgba(255,255,255,.72);border:1.5px solid var(--line-strong);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;min-height:140px;overflow:hidden;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 18px rgba(11,20,55,.06)}
+.col::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+.col::after{content:"";position:absolute;top:0;right:0;width:70px;height:70px;background:radial-gradient(circle at top right,rgba(10,71,232,.1),transparent 70%);border-radius:0 20px 0 0;pointer-events:none}
+.col .fc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--blue);border:1px solid rgba(255,255,255,.8);box-shadow:0 2px 6px rgba(11,20,55,.06)}
 .col .fc-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .col .k{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .col b{font-size:18px;letter-spacing:-.02em;line-height:1.2}
@@ -205,18 +160,16 @@ h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing
 .col.c-blue .fc-icon{background:#eaf0ff;color:var(--blue)}
 .col.c-green .fc-icon{background:var(--greenbg);color:var(--green)}
 .col.c-amber .fc-icon{background:#fff6e6;color:#b26a00}
-.note{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.note{margin-top:10px;background:rgba(255,255,255,.72);border:1.5px solid var(--line-strong);border-radius:18px;padding:16px 18px;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 .note p{margin:0;font-size:15px}
 .note p+p{margin-top:8px}
 
-/* ============================================================
-   PENDING — colorful expandable cards
-   ============================================================ */
+/* ============ PENDING ============ */
 .pend{display:grid;gap:10px}
-.pending-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.pending-card.open{border-color:#c9d6f5;box-shadow:0 4px 18px rgba(10,71,232,.08)}
+.pending-card{background:rgba(255,255,255,.78);border:1.5px solid var(--line-strong);border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .2s;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+.pending-card.open{border-color:var(--blue);box-shadow:0 4px 18px rgba(10,71,232,.12)}
 .pending-head{display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer;user-select:none}
-.pending-head .fc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.pending-head .fc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;border:1px solid rgba(255,255,255,.8);box-shadow:0 2px 6px rgba(11,20,55,.06)}
 .pending-head .fc-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pending-title{flex:1;min-width:0}
 .pending-title b{display:block;font-size:16px;letter-spacing:-.01em}
@@ -233,16 +186,13 @@ h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing
 .pending-card.c-red .fc-icon{background:var(--redbg);color:var(--red)}
 .pending-card.c-teal .fc-icon{background:#e4f7f5;color:#0d7a72}
 
-/* ============================================================
-   ASK YOUR QUESTIONS (FAQ)
-   ============================================================ */
-.ask-intro{background:linear-gradient(160deg,#eaf0ff,#f5f7fb);border:1px solid #d6e0fb;border-radius:20px;padding:20px;text-align:center;margin-bottom:18px}
+/* ============ ASK YOUR QUESTIONS ============ */
+.ask-intro{background:linear-gradient(160deg,#eaf0ff,#f5f7fb);border:1.5px solid #c9d6f5;border-radius:20px;padding:20px;text-align:center;margin-bottom:18px}
 .ask-intro p{margin:0 0 12px;color:var(--mute);font-size:15px}
 .ask-intro a{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;box-shadow:0 6px 16px rgba(10,71,232,.25)}
-.ask-intro a:active{transform:scale(.98)}
 .fg{margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);padding:0 2px}
-.faq-item{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.faq-item.open{border-color:#c9d6f5;box-shadow:0 2px 12px rgba(10,71,232,.06)}
+.faq-item{background:rgba(255,255,255,.8);border:1.5px solid var(--line-strong);border-radius:16px;margin-bottom:8px;overflow:hidden;transition:border-color .2s,box-shadow .2s;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+.faq-item.open{border-color:var(--blue);box-shadow:0 2px 12px rgba(10,71,232,.1)}
 .faq-q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;font-weight:600;font-size:16px;user-select:none}
 .faq-q::after{content:"+";color:var(--blue);font-size:22px;line-height:1;flex:none;transition:transform .25s ease}
 .faq-item.open .faq-q::after{content:"–"}
@@ -252,16 +202,17 @@ h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing
 .faq-a p b{color:var(--text)}
 .faq-a p.sub-ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}
 
-.go{max-width:820px;margin:52px auto 0;border-radius:22px;background:var(--soft);border:1px solid var(--line);color:var(--text);padding:32px 20px;text-align:center}
-.go p{margin:0 auto;max-width:520px;font-size:16px;color:var(--mute)}
+/* ============ GO / FOOTER ============ */
+.go{max-width:820px;margin:52px auto 0;border-radius:22px;background:rgba(245,247,251,.8);border:1.5px solid var(--line-strong);color:var(--text);padding:32px 20px;text-align:center}
+.go p{margin:0 auto;max-width:560px;font-size:17px;color:var(--text);line-height:1.6}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28px + env(safe-area-inset-bottom,0px))}
 
+/* ============ ANIMATIONS ============ */
 .rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .step:not(.hide){animation:sf .4s ease both}
 @keyframes sf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.step:not(.hide){animation:none}.opt,.cta{transition:none}.float-card,.float-num,.blue-float,.blue-word,.eyebrow-glow::before,.logo-glow,.eyebrow-glow .dot{animation:none}}
-
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.step:not(.hide){animation:none}.opt,.cta{transition:none}.float-card,.float-num,.blue-float,.blue-word,.eyebrow-glow::before,.logo-glow,.eyebrow-glow .dot,.coming-pulse{animation:none}}
 @media (min-width:600px){
 .wrap{padding:0 20px}
 .hero{border-radius:0 0 32px 32px;padding:20px 28px 64px}
@@ -270,9 +221,6 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
 .cols{grid-template-columns:repeat(3,1fr)}
 .opts{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .sticky-cta{position:static;margin:16px 20px 0!important}
-.st>i{width:38px;height:38px}
-.step>*:not(.q){margin-left:20px;margin-right:20px}
-.step textarea{width:calc(100% - 40px)}
 .sum dl{grid-template-columns:auto 1fr;gap:6px 16px}
 }
 @media (min-width:900px){h1{font-size:clamp(48px,6vw,80px)}}
@@ -304,10 +252,11 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
   </div>
 </header>
 
+<!-- ABOUT -->
 <section id="about">
   <div class="about-canvas">
     <div class="blue-float bf1"></div><div class="blue-float bf2"></div><div class="blue-float bf3"></div><div class="blue-float bf4"></div>
-    <div class="blue-word bw1">CREATE</div><div class="blue-word bw2">ANIMATE</div><div class="blue-word bw3">BLENDER</div>
+    <div class="blue-word bw1">CREATE</div><div class="blue-word bw2">ANIMATE</div><div class="blue-word bw3">BLENDER</div><div class="blue-word bw4">VFX</div>
   </div>
   <h2>About the internship</h2>
   <p class="sub">Everything you need to know, in plain words.</p>
@@ -337,13 +286,18 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
         <div class="fc-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M9 20l3-4 3 4"/></svg></div>
         <div class="fc-label">Training</div><div class="fc-value">Free, online</div><div class="fc-detail">We teach you first.</div>
       </div>
+      <div class="fact-card c-slate coming">
+        <div class="fc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg></div>
+        <div class="fc-label">More</div><div class="fc-value"><span class="coming-pulse"></span>Coming soon</div><div class="fc-detail">New details will appear here soon.</div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- HOW IT WORKS -->
 <section id="steps">
   <h2>How it works</h2>
-  <p class="sub">Answer 2 quick questions. We will show your path and prepare your details to send to us.</p>
+  <p class="sub">Answer 2 quick questions. We will show you what comes next.</p>
   <div class="box flow">
     <div class="bar"><i id="pb" style="width:33%"></i></div>
     <form id="fm" novalidate>
@@ -367,30 +321,30 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
       <button type="button" class="back" data-b="1">&larr; Back</button>
     </div>
     <div id="s3" class="step hide">
-      <div class="q"><span class="qn">Last step</span><h3 id="rt"></h3><p>Here is what happens next, and the details we will receive.</p></div>
-      <div class="steps" id="pl"></div>
-      <div class="info hide" id="bond"><div class="t">Please note</div><p>A training session will be held for you. After attending, you will sign a <b>3-month bond agreement</b>, which means you agree to work with us for 3 months.</p></div>
-      <div class="form">
-        <label for="nm">Your name <em>required</em></label>
-        <input id="nm" name="name" type="text" placeholder="Type your full name" autocomplete="name" required>
-        <div id="pfw"><label for="pf">Link to your portfolio <em>optional</em></label>
-        <input id="pf" name="portfolio_url" type="text" placeholder="Paste a link if you have one"></div>
-        <div class="sum"><div class="sh">Your details (what we receive)</div><dl id="dl"></dl></div>
-        <p class="err hide" id="er"></p>
-        <div class="sticky-cta"><button type="submit" class="cta">Submit my interest</button></div>
+      <div class="q"><span class="qn">You're all set</span><h3 id="rt"></h3><p id="rp"></p></div>
+      <div class="result-box">
+        <div class="result-card">
+          <div class="rc-icon">&#10003;</div>
+          <h3 id="resTitle"></h3>
+          <p id="resBody"></p>
+          <div class="beginner-note" id="resNote"></div>
+        </div>
       </div>
+      <div class="sticky-cta"><button type="button" class="cta" id="finishBtn">Done</button></div>
       <button type="button" class="back" data-b="2">&larr; Back</button>
     </div>
     <div id="s4" class="step hide">
-      <div class="done"><div class="ck">&#10003;</div><h3>Your details are ready</h3><p id="dm">Copy the message below and reply to our message with it. We will share the next steps.</p></div>
-      <textarea id="msg" rows="7" readonly></textarea>
-      <div class="sticky-cta"><button type="button" class="cta" id="cp">Copy my message</button></div>
-      <p class="hint" id="ch"></p>
+      <div class="sent-box">
+        <div class="ck">&#10003;</div>
+        <h3 id="sentTitle">Message sent</h3>
+        <p id="dm">Your details have been sent to Varshan Studios. We will message you with the next steps.</p>
+      </div>
     </div>
     </form>
   </div>
 </section>
 
+<!-- TRAINING -->
 <section id="training" class="lk" data-sec="training">
   <h2>About the training</h2>
   <p class="sub">Learn the software with our team, step by step.</p>
@@ -413,6 +367,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
   </div>
 </section>
 
+<!-- PENDING -->
 <section id="pending" class="lk" data-sec="pending">
   <h2>Details we will share soon</h2>
   <p class="sub">Tap any card to learn more. These are not decided yet — we'll message you directly.</p>
@@ -460,6 +415,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
   </div>
 </section>
 
+<!-- ASK YOUR QUESTIONS -->
 <section id="faq" class="lk" data-sec="faq">
   <h2>Ask your questions</h2>
   <p class="sub">Tap a question to see the answer. Short, clear, and honest.</p>
@@ -484,9 +440,10 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
   </div>
 </section>
 
+<!-- GO -->
 <div class="go lk" data-sec="go">
   <h2>Ready to join?</h2>
-  <p>Reply to our message to confirm, and we will share the next steps.</p>
+  <p>We join you in our team and we will shortly let you know whether you are selected and ready to do the job.</p>
 </div>
 <footer>Varshan Studios · All rights reserved</footer>
 </div>
@@ -494,9 +451,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28
 <script>
 /* ============================================================
    GOOGLE SHEETS SETUP
-   Sheet columns (row 1 headers, order matters):
-   A: Timestamp | B: Name | C: Experience | D: Field of Interest
-   E: Portfolio | F: Bond Acknowledged
+   Row 1 headers (order matters):
+   A: Timestamp | B: Experience | C: Field of Interest
    No serial numbers — rows are sortable/deletable.
    1. Extensions > Apps Script, paste doPost (bottom of file)
    2. Deploy > New deployment > Web app > Execute as: Me, Access: Anyone
@@ -514,9 +470,8 @@ function show(n){
   if(flow){var r=flow.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight){flow.scrollIntoView({behavior:'smooth',block:'start'})}}
 }
 
-/* Unlock training/pending/faq ONLY after submission (step 4 visible) */
 function unlock(){
-  var done = D.experience && D.field_of_interest && !$('s4').classList.contains('hide');
+  var done = D.experience && D.field_of_interest && ($('s3').classList.contains('hide')===false || !$('s4').classList.contains('hide'));
   document.querySelectorAll('[data-sec]').forEach(function(el){
     el.classList.toggle('on', done);
   });
@@ -530,84 +485,45 @@ document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){p
 document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){pick('[data-f]','field_of_interest',b);$('n2').disabled=false}});
 document.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){show(+b.dataset.b);unlock()}});
 
-function data(){
-  var e=D.experience==='experienced';
-  return {
-    name:$('nm').value.trim(),
+function submitToSheet(){
+  if(!SUBMIT_URL)return;
+  var payload={
     experience:D.experience,
     field_of_interest:D.field_of_interest,
-    portfolio_url:$('pf').value.trim(),
-    bond_agreement_acknowledged:!e,
     submitted_at:new Date().toISOString()
   };
-}
-function sum(){
-  var d=data(),e=d.experience==='experienced',
-      r=[['Name',d.name||'Not entered yet'],['Experience',e?'Has experience':'Beginner'],['Field of interest',d.field_of_interest]];
-  r.push(['Portfolio',d.portfolio_url||'Not provided (optional)']);
-  if(!e)r.push(['Bond agreement','Will be signed after training']);
-  $('dl').innerHTML=r.map(function(x){return '<div><dt>'+x[0]+'</dt><dd></dd></div>'}).join('');
-  [].forEach.call($('dl').querySelectorAll('dd'),function(el,i){el.textContent=r[i][1]});
-}
-function st(a){
-  return a.map(function(x){
-    return '<div class="st'+(x[2]?' done':'')+'"><i>'+(x[2]?'\u2713':x[3])+'</i><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>';
-  }).join('');
+  fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
 }
 
 $('n1').onclick=function(){show(2)};
 $('n2').onclick=function(){
   var e=D.experience==='experienced',F=D.field_of_interest;
-  $('rt').textContent=e?'Your path: '+F+' with experience':'Your path: '+F+' for beginners';
-  $('pl').innerHTML=e?st([
-    ['Show your work','Share your portfolio if you have one. It is optional but helps.',0,1],
-    ['Get selected','We look at your experience and choose people who are a good fit.',0,2],
-    ['Complete the internship','Do a short training, work on real projects, and finish your 3 months.',0,3]
-  ]):st([
-    ['Show your interest','You chose '+F+'. That is all we need to start.',1],
-    ['Tell us what you like','Your field of interest: '+F+'.',1],
-    ['Join the training','We invite you to a free online training session.',0,3]
-  ]);
-  $('bond').classList.toggle('hide',e);
-  sum();
-  show(3);
-};
-$('nm').oninput=sum;$('pf').oninput=sum;
+  var resTitle=$('resTitle'),resBody=$('resBody'),resNote=$('resNote');
+  $('rt').textContent='Your field: '+F;
+  $('rp').textContent=e?'Here is what comes next for you.':'Here is what we have planned for you.';
 
-function text(d){
-  var t='Hi, I am '+d.name+'. I would like to join the Varshan Studios internship.\nExperience: '+(d.experience==='experienced'?'I have experience':'I am a beginner')+'\nField of interest: '+d.field_of_interest;
-  if(d.portfolio_url)t+='\nPortfolio: '+d.portfolio_url;
-  return t+'\nI understand this is a free, unpaid 3-month internship'+(d.experience==='beginner'?', and that a 3-month bond agreement follows the training.':'.');
-}
-
-$('fm').onsubmit=function(ev){
-  ev.preventDefault();
-  var d=data(),er=$('er');
-  if(!d.name){er.textContent='Please enter your name.';er.classList.remove('hide');return}
-  er.classList.add('hide');
-  $('msg').value=text(d);
-
-  if(SUBMIT_URL){
-    var btn=ev.target.querySelector('button[type="submit"]');
-    btn.disabled=true;btn.textContent='Submitting...';
-    fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
-      .then(function(){$('dm').textContent='We received your details. We will message you with the next steps.';btn.disabled=false;btn.textContent='Submit my interest'})
-      .catch(function(){$('dm').textContent='We could not send it automatically. Please copy the message below and reply to our message with it.';btn.disabled=false;btn.textContent='Submit my interest'});
+  if(e){
+    resTitle.textContent='You are good to go';
+    resBody.innerHTML='You will be good to go with this internship in <span class="field-chip">'+F+'</span>. If you need it, you can join the training process and you will gain more knowledge. If you are interested, you can also teach.';
+    resNote.textContent='We will message you shortly with the next steps.';
+  } else {
+    resTitle.textContent='Full training from zero';
+    resBody.innerHTML='A full training session will be conducted for you. You will be able to learn <span class="field-chip">'+F+'</span> from zero. If you are interested, you can also teach.';
+    resNote.textContent='The training is free and fully online — we will message you with the date and time.';
   }
 
+  submitToSheet();
+  show(3);
+  unlock();
+};
+
+$('finishBtn').onclick=function(){
+  $('sentTitle').textContent='All set';
+  $('dm').textContent='You are on the list. We will message you shortly to confirm your selection and next steps.';
   show(4);
   unlock();
 };
 
-$('cp').onclick=function(){
-  var m=$('msg');m.select();m.setSelectionRange(0,99999);
-  var ok=false;
-  try{ok=document.execCommand('copy')}catch(e){}
-  if(navigator.clipboard&&!ok){navigator.clipboard.writeText(m.value).then(function(){ok=true;$('ch').textContent='Copied. Now reply to our message with it.'}).catch(function(){})}
-  $('ch').textContent=ok?'Copied. Now reply to our message with it.':'Please select the message above and copy it.';
-};
-
-/* FAQ accordion */
 document.querySelectorAll('.faq-q').forEach(function(q){
   q.addEventListener('click',function(){
     var item=this.parentElement, wasOpen=item.classList.contains('open');
@@ -615,8 +531,6 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     if(!wasOpen)item.classList.add('open');
   });
 });
-
-/* Pending cards expand */
 document.querySelectorAll('.pending-head').forEach(function(h){
   h.addEventListener('click',function(){
     var card=this.parentElement, wasOpen=card.classList.contains('open');
@@ -625,7 +539,6 @@ document.querySelectorAll('.pending-head').forEach(function(h){
   });
 });
 
-/* Scroll reveal */
 (function(){
   var sel='.eyebrow-glow,h1,.lead,.chips,section>h2,section>.sub,.fact-card,.flow,.col,.note,.pending-card,.fg,.faq-item,.ask-intro,.go',
       els=[].slice.call(document.querySelectorAll(sel));
@@ -651,11 +564,8 @@ function doPost(e) {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
     sheet.appendRow([
       new Date(),
-      data.name || '',
       data.experience || '',
-      data.field_of_interest || '',
-      data.portfolio_url || '',
-      data.bond_agreement_acknowledged || ''
+      data.field_of_interest || ''
     ]);
     return ContentService.createTextOutput(JSON.stringify({result:'success'}))
       .setMimeType(ContentService.MimeType.JSON);
