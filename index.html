@@ -3,197 +3,510 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0a3bd0">
 <title>Varshan Studios Internship</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#0a47e8;--navy:#0b1437;--page:#e9edf5;--soft:#f3f6fb;--text:#0b1437;--mute:#5d6680;--red:#d70015;--redbg:#fff1f0;--redline:#ffd1cc;--green:#1d8a3e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--blue:#0a47e8;--navy:#0b1437;--page:#fff;--soft:#f5f7fb;--text:#0b1437;--mute:#5d6680;--line:#e3e8f2;--card:#fff;--red:#d70015;--redbg:#fff1f0;--redline:#ffd1cc;--green:#14602b;--greenbg:#eaf7ee;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:12px}
-.hero{position:relative;overflow:hidden;border-radius:32px;color:#fff;padding:22px 28px 190px;background:radial-gradient(700px 380px at 15% 0,rgba(90,160,255,.55),transparent 70%),radial-gradient(600px 420px at 95% 70%,rgba(120,200,255,.45),transparent 70%),linear-gradient(180deg,#0a3bd0 0%,#1f66e0 48%,#7fb3ec 100%)}
-#hc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.hero>*:not(canvas){position:relative;z-index:1}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-weight:700;font-size:20px;letter-spacing:-.01em}
-.pill{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25)}
-.pill a{padding:8px 15px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#fff;text-decoration:none;cursor:pointer;transition:.2s}
-.pill a.on{background:#fff;color:var(--blue)}
-.pill a:not(.on):hover{background:rgba(255,255,255,.18)}
-.cta{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:600 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;cursor:pointer;transition:.2s}
-.cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(11,20,55,.35)}
-.copy{text-align:center;padding-top:76px}
-.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;margin-bottom:22px}
-h1{font-weight:300;font-size:clamp(46px,9.5vw,112px);line-height:1.02;letter-spacing:-.035em;margin:0}
-h1 .ln{display:block}
-h1 svg{display:inline-block;vertical-align:middle;height:.52em;width:auto;margin:0 .12em .06em}
-.lead{max-width:520px;margin:26px auto 0;font-size:19px;font-weight:400;color:rgba(255,255,255,.88)}
-.sheet{position:relative;z-index:2;margin:-150px 14px 0;background:#fff;border-radius:32px;padding:34px 30px 30px;box-shadow:0 20px 60px rgba(11,20,55,.12)}
-.sheet h2{font-weight:300;font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0 0 6px}
-.sheet .s{color:var(--mute);margin:0 0 26px;font-size:18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.c{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);background:var(--soft);border-radius:22px;padding:20px 20px 22px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
-.cards.in .c{opacity:1;transform:none}
-.fan.in .f{opacity:1}
-.fan.in .f[data-s="0"]{transform:translate(-50%,-50%);width:var(--cw);height:350px;z-index:2}
-.fan.in .f[data-s="1"]{transform:translate(calc(-50% - var(--off)),-50%) rotate(-8deg);width:var(--w);height:300px;z-index:1}
-.fan.in .f[data-s="2"]{transform:translate(calc(-50% + var(--off)),-50%) rotate(8deg);width:var(--w);height:300px;z-index:1}
-.fan.in .f[data-s="0"]::before,.fan.in .f[data-s="0"]::after{opacity:1}
-.fan.run .f{transition-delay:0s}
-@media (prefers-reduced-motion:reduce){.c,.f{transition:none!important}}
-.k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.v{font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-top:16px}
-section{padding:84px 8px 0;text-align:center}
-section h2{font-weight:300;font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0 0 10px}
-.sub{color:var(--mute);font-size:18px;max-width:560px;margin:0 auto 30px}
-.panel{background:#fff;border-radius:32px;padding:30px 26px;max-width:760px;margin:0 auto;text-align:left;box-shadow:0 20px 60px rgba(11,20,55,.08)}
-label{display:block;font-size:22px;font-weight:600;letter-spacing:-.015em;margin-bottom:14px}
-.sel{position:relative}
-select{width:100%;appearance:none;-webkit-appearance:none;background:var(--soft);border:1.5px solid transparent;border-radius:18px;padding:19px 50px 19px 20px;font:500 17px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;color:var(--text);cursor:pointer;outline:none;transition:.2s}
-select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(10,71,232,.12)}
-.sel::after{content:"";position:absolute;right:22px;top:50%;width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-#out{display:grid;gap:12px;margin-top:16px}
-.reveal{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.msg{border-radius:20px;background:#eaf0ff;padding:20px 22px;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:#0a2fa0}
-.msg small{display:block;font-weight:400;font-size:16px;color:var(--mute);margin-top:4px;letter-spacing:0}
-.bond{border-radius:20px;background:var(--redbg);border:1px solid var(--redline);padding:20px 22px}
-.bond .t{display:flex;align-items:center;gap:8px;color:var(--red);font-weight:700;font-size:15px;margin-bottom:6px}
-.bond .t i{width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
-.bond p{margin:0;color:#5c0a12}
-.proj{border-radius:20px;background:#eaf7ee;border:1px solid #c6e8d0;padding:20px 22px;font-size:19px;font-weight:600;line-height:1.3;color:#14602b}
-.fan{--w:min(260px,28vw);--cw:min(290px,32vw);--off:calc(var(--cw)*.5 + var(--w)*.5 - 34px);position:relative;height:420px;margin:10px 0 6px}
-.f{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease,width .9s cubic-bezier(.2,.8,.2,1),height .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s);z-index:1;width:var(--cw);height:300px;border-radius:26px;padding:24px 22px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#4f9aee,#1f66e0);box-shadow:0 24px 50px rgba(10,59,208,.25)}
-.f::before,.f::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .9s ease;pointer-events:none}
-.f::before{background:linear-gradient(160deg,#1f66e0,#0a3bd0);z-index:-1}
-.f::after{border:6px solid #fff}
-.f .k{color:rgba(255,255,255,.75)}
-.f b{font-weight:300;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.03em;display:block}
-.f p{margin:10px 0 0;font-size:15px;color:rgba(255,255,255,.88)}
-.f:nth-child(1){--d:.45s}
-.f:nth-child(2){--d:0s}
-.f:nth-child(3){--d:.9s}
-.note{max-width:640px;margin:30px auto 0;background:#fff;border-radius:26px;padding:22px 26px;text-align:left;display:flex;gap:14px;box-shadow:0 20px 60px rgba(11,20,55,.07)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--green);margin-top:9px;flex:none}
-.note p{margin:0}.note p+p{color:var(--mute);margin-top:6px}
-.lv p+p{color:var(--text)}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:56px 0 40px}
-@media(max-width:760px){
- .hero{padding:18px 18px 170px;border-radius:26px}.pill{display:none}.copy{padding-top:56px}
- .sheet{margin:-140px 8px 0;padding:26px 18px}.panel{padding:24px 18px}
- .fan{--w:42vw;--cw:54vw;--off:30vw;height:400px;overflow:hidden}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
+b{font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+
+/* HERO with animated background */
+.hero{position:relative;border-radius:0 0 28px 28px;color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 56px;background:linear-gradient(180deg,#0a3bd0 0%,#1f66e0 55%,#5f9fea 100%);overflow:hidden}
+.hero-canvas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.float-card{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;backdrop-filter:blur(4px);animation:floatCard linear infinite}
+.float-card:nth-child(1){width:90px;height:56px;top:10%;left:-5%;animation-duration:22s;animation-delay:0s}
+.float-card:nth-child(2){width:70px;height:44px;top:60%;left:110%;animation-duration:28s;animation-delay:-8s}
+.float-card:nth-child(3){width:110px;height:64px;top:30%;left:105%;animation-duration:25s;animation-delay:-14s}
+.float-card:nth-child(4){width:60px;height:38px;top:80%;left:-8%;animation-duration:30s;animation-delay:-5s}
+@keyframes floatCard{0%{transform:translateX(0) rotate(0deg)}100%{transform:translateX(-140vw) rotate(15deg)}}
+.float-num{position:absolute;font-weight:700;font-size:14px;color:rgba(255,255,255,.12);animation:floatNum linear infinite;white-space:nowrap}
+.float-num:nth-child(5){top:20%;left:120%;animation-duration:18s;animation-delay:-3s}
+.float-num:nth-child(6){top:70%;left:-10%;animation-duration:24s;animation-delay:-10s}
+.float-num:nth-child(7){top:45%;left:115%;animation-duration:20s;animation-delay:-7s}
+@keyframes floatNum{0%{transform:translateX(0)}100%{transform:translateX(-150vw)}}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-img{height:32px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2))}
+.logo-text{font-weight:700;font-size:18px;letter-spacing:-.01em;text-shadow:0 2px 8px rgba(0,0,0,.15)}
+.logo-glow{animation:logoPulse 3s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(255,255,255,.3))}50%{filter:drop-shadow(0 0 14px rgba(255,255,255,.7))}}
+
+/* Glowing hiring badge */
+.eyebrow-glow{position:relative;display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:9px 18px;border-radius:999px;color:#fff;margin-bottom:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);overflow:hidden;animation:glowPulse 2.5s ease-in-out infinite}
+.eyebrow-glow::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.4),transparent 30%);animation:spinGlow 4s linear infinite;z-index:-1}
+.eyebrow-glow::after{content:"";position:absolute;inset:1px;border-radius:999px;background:rgba(10,59,208,.6);z-index:-1}
+@keyframes spinGlow{to{transform:rotate(360deg)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 12px rgba(255,255,255,.3),0 0 30px rgba(10,71,232,.2)}50%{box-shadow:0 0 24px rgba(255,255,255,.6),0 0 50px rgba(10,71,232,.4)}}
+
+.copy{position:relative;z-index:2;text-align:center;padding:36px 0 4px}
+h1{font-weight:600;font-size:clamp(34px,9vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0}
+.lead{max-width:560px;margin:16px auto 0;font-size:17px;color:rgba(255,255,255,.92)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
+
+/* Nav */
+.nav-scroll{position:relative;z-index:2;display:flex;gap:6px;padding:10px 2px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-scroll a{flex:0 0 auto;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);transition:background .2s}
+.nav-scroll a:active{background:rgba(255,255,255,.3)}
+
+/* SECTIONS with clear separation */
+section{padding:56px 0 0;position:relative}
+section+section::before{content:"";display:block;width:60px;height:4px;border-radius:2px;background:var(--soft);margin:0 auto 48px}
+h2{font-weight:600;font-size:clamp(26px,7vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;text-align:center}
+.sub{color:var(--mute);font-size:16px;max-width:600px;margin:0 auto 24px;text-align:center;padding:0 4px}
+.box{max-width:820px;margin:0 auto}
+
+/* MODERN FACTS CARDS (separated) */
+.facts-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.fact-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px;transition:border-color .2s,box-shadow .2s}
+.fact-card:active{border-color:#c9d6f5;box-shadow:0 2px 12px rgba(10,71,232,.08)}
+.fact-card .fc-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.fact-card .fc-value{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.fact-card .fc-detail{font-size:14px;color:var(--mute);margin-top:4px;line-height:1.45}
+.fact-card .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+.tag.g{background:var(--greenbg);color:var(--green)}
+.tag.r{background:var(--redbg);color:var(--red)}
+
+/* FLOW */
+.flow{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.bar{height:6px;background:var(--soft)}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .5s ease}
+.step{padding:0 0 22px}
+.q{background:linear-gradient(160deg,#1f66e0,#0a3bd0);color:#fff;padding:24px 20px 22px;margin-bottom:20px}
+.qn{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 11px}
+.q h3{font-size:clamp(22px,6vw,32px);line-height:1.15;letter-spacing:-.025em;margin:10px 0 4px}
+.q p{margin:0;color:rgba(255,255,255,.9);font-size:15px}
+.step>*:not(.q){margin-left:16px;margin-right:16px}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;font-family:inherit;color:var(--text);background:#fff;border:2px solid #c9d6f5;border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 2px 0 #dfe7fa;transition:transform .15s,box-shadow .2s,border-color .2s,background .2s;min-height:64px}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{border-color:var(--blue);outline:2px solid rgba(10,71,232,.35);outline-offset:2px}
+.opt b{display:block;font-size:17px;letter-spacing:-.01em}
+.opt small{display:block;color:var(--mute);font-size:14px;margin-top:1px}
+.rd{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid #9db3ee;background:#fff;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.opt[aria-checked="true"]{border-color:var(--blue);background:#eaf0ff;box-shadow:0 0 0 3px rgba(10,71,232,.18)}
+.opt[aria-checked="true"] .rd{border-color:var(--blue);background:var(--blue)}
+.opt[aria-checked="true"] .rd::after{content:"\2713";color:#fff;font-size:15px;font-weight:700}
+.sticky-cta{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:10;margin:16px 16px 0!important;padding-bottom:0}
+.cta{display:block;width:100%;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:16px 22px;font-weight:600;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(10,71,232,.28);transition:transform .12s,opacity .2s;min-height:54px}
+.cta:active{transform:scale(.98)}
+.cta:disabled{background:#c9d2ea;box-shadow:none;cursor:not-allowed;opacity:.85}
+.back{display:block;margin-top:10px;background:none;border:0;color:var(--blue);font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;padding:10px 4px}
+.steps{display:grid;gap:10px}
+.st{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.st>i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
+.st b{display:block;font-size:16px;letter-spacing:-.01em}
+.st p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.st .in{flex:1}
+.info{border-radius:16px;background:var(--redbg);border:1px solid var(--redline);padding:16px 18px;margin-top:12px}
+.info .t{color:var(--red);font-weight:700;font-size:14px;margin-bottom:4px}
+.info p{margin:0;font-size:15px}
+.hide{display:none}
+.form{margin-top:16px}
+.form label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.form label em{font-style:normal;font-size:11px;color:var(--red);margin-left:6px;letter-spacing:.02em}
+.form input,.step textarea{width:100%;background:#fff;color:var(--text);border:2px solid #c9d6f5;border-radius:14px;padding:15px 16px;font-size:16px;font-family:inherit}
+.form input:focus,.step textarea:focus{outline:none;border-color:var(--blue)}
+.step textarea{width:calc(100% - 32px);background:var(--soft);resize:vertical}
+.sum{margin-top:16px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.sh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.sum dl{margin:0;display:grid;grid-template-columns:1fr;gap:8px}
+.sum dt{color:var(--mute);font-size:13px}
+.sum dd{margin:0;font-weight:600;word-break:break-word;font-size:15px}
+.err{color:var(--red);font-weight:600;margin:12px 0 0;font-size:15px}
+.done{text-align:center}
+.ck{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:var(--green);color:#fff;font-size:30px;display:grid;place-items:center}
+.done h3{font-size:23px;margin:0 0 6px}
+.done p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.hint{color:var(--mute);font-size:14px;margin:10px 16px 0;text-align:center}
+.lk{display:none}
+.lk.on{display:block}
+
+/* TRAINING / PENDING */
+.cols{display:grid;grid-template-columns:1fr;gap:10px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.col .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.col b{display:block;font-size:22px;letter-spacing:-.02em;margin:4px 0 2px}
+.col p{margin:0;color:var(--mute);font-size:15px}
+.note{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.note p{margin:0;font-size:15px}
+.note p+p{margin-top:8px}
+.pend{display:grid;gap:8px}
+.pi{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.pi b{font-size:16px}
+.pi small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.pi em{font-style:normal;font-size:12px;font-weight:600;color:var(--blue);background:var(--soft);border-radius:999px;padding:6px 12px;white-space:nowrap;align-self:flex-start}
+
+/* INTERACTIVE FAQ */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item.open{border-color:#c9d6f5;box-shadow:0 2px 12px rgba(10,71,232,.06)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;font-weight:600;font-size:16px;list-style:none;user-select:none}
+.faq-q::after{content:"+";color:var(--blue);font-size:22px;line-height:1;flex:none;transition:transform .25s ease,content .2s}
+.faq-item.open .faq-q::after{content:"–"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s ease;padding:0 18px}
+.faq-item.open .faq-a{max-height:400px;padding:0 18px 16px}
+.faq-a p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+.faq-a p b{color:var(--text)}
+.fg{margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);padding:0 2px}
+
+.go{max-width:820px;margin:52px auto 0;border-radius:22px;background:var(--soft);border:1px solid var(--line);color:var(--text);padding:32px 20px;text-align:center}
+.go p{margin:0 auto;max-width:520px;font-size:16px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.step:not(.hide){animation:sf .4s ease both}
+@keyframes sf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.step:not(.hide){animation:none}.opt,.cta{transition:none}.float-card,.float-num,.eyebrow-glow::before,.logo-glow{animation:none}}
+
+@media (min-width:600px){
+.wrap{padding:0 20px}
+.hero{border-radius:0 0 32px 32px;padding:20px 28px 64px}
+.copy{padding:64px 0 8px}
+.facts-grid{grid-template-columns:repeat(2,1fr)}
+.opts{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cols{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.pi{flex-direction:row;justify-content:space-between;align-items:center}
+.sticky-cta{position:static;margin:16px 20px 0!important}
+.st>i{width:38px;height:38px}
+.step>*:not(.q){margin-left:20px;margin-right:20px}
+.step textarea{width:calc(100% - 40px)}
+.sum dl{grid-template-columns:auto 1fr;gap:6px 16px}
+.fact-card{padding:20px 22px}
 }
+@media (min-width:900px){h1{font-size:clamp(48px,6vw,80px)}.facts-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">
 <header class="hero" id="home">
-  <canvas id="hc" aria-hidden="true"></canvas>
-  <div class="top">
-    <div class="logo">Varshan Studios</div>
-    <nav class="pill" id="pill"><a class="on" data-go="home">Home</a><a data-go="details">Details</a><a data-go="fit">Your fit</a><a data-go="training">Training</a></nav>
-    <button class="cta" data-go="fit">Check your fit</button>
+  <div class="hero-canvas">
+    <div class="float-card"></div><div class="float-card"></div><div class="float-card"></div><div class="float-card"></div>
+    <div class="float-num">12,847</div><div class="float-num">98.6%</div><div class="float-num">$3.2M</div>
   </div>
+  <div class="top">
+    <div class="logo-wrap">
+      <!-- Replace src with your actual logo file -->
+      <img src="your-logo.png" alt="Varshan Studios" class="logo-img logo-glow" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="logo-text" style="display:none">Varshan Studios</span>
+    </div>
+  </div>
+  <nav class="nav-scroll" aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#steps">How it works</a>
+    <a href="#training" class="lk" data-sec="training">Training</a>
+    <a href="#pending" class="lk" data-sec="pending">To be shared</a>
+    <a href="#faq" class="lk" data-sec="faq">FAQ</a>
+  </nav>
   <div class="copy">
-    <span class="eyebrow">Hiring now</span>
-    <h1><span class="ln">Internships</span>
-      <span class="ln"><svg viewBox="0 0 180 56" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5"><rect x="1" y="1" width="178" height="54" rx="27"/><rect x="8" y="8" width="164" height="40" rx="20"/><rect x="15" y="15" width="150" height="26" rx="13"/><rect x="22" y="22" width="136" height="12" rx="6"/></svg>that shape</span>
-      <span class="ln">skills<svg viewBox="0 0 140 56" aria-hidden="true" stroke="rgba(255,255,255,.7)" stroke-width="1.5"><defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8"/></pattern></defs><rect width="140" height="56" rx="6" fill="url(#h)" stroke="none"/></svg></span></h1>
-    <p class="lead">Learn the software, work on real projects, and grow with the team at Varshan Studios.</p>
+    <span class="eyebrow-glow">Hiring now</span>
+    <h1>Internships that<br>build real skills</h1>
+    <p class="lead">A free, unpaid 3-month internship in Animation, VFX, SFX and Blender. Learn first, then work on real projects with our team.</p>
+    <div class="chips"><span>3 months</span><span>No fees</span><span>Free online training</span><span>Office optional</span></div>
   </div>
 </header>
 
-<div class="sheet" id="details">
-  <h2>About the internship.</h2>
-  <p class="s">Everything confirmed so far, in one place.</p>
-  <div class="cards">
-    <div class="c"><span class="k">Role</span><span class="v">Internship</span></div>
-    <div class="c"><span class="k">Pay</span><span class="v">Unpaid, no stipend</span></div>
-    <div class="c"><span class="k">Fees to you</span><span class="v">None</span></div>
-    <div class="c"><span class="k">Duration</span><span class="v">3 months</span></div>
-    <div class="c"><span class="k">Work mode</span><span class="v">Hybrid, office optional</span></div>
+<section id="about">
+  <h2>About the internship</h2>
+  <p class="sub">Everything you need to know, in plain words.</p>
+  <div class="box">
+    <div class="facts-grid">
+      <div class="fact-card"><div class="fc-label">Duration</div><div class="fc-value">3 months</div><div class="fc-detail">You work with us for three months on real projects.</div></div>
+      <div class="fact-card"><div class="fc-label">Cost to you</div><div class="fc-value">Free <span class="tag g">No fees</span></div><div class="fc-detail">We never ask you to pay anything to join.</div></div>
+      <div class="fact-card"><div class="fc-label">Pay</div><div class="fc-value">Unpaid <span class="tag r">No stipend</span></div><div class="fc-detail">This is a learning internship. There is no salary.</div></div>
+      <div class="fact-card"><div class="fc-label">What you'll learn</div><div class="fc-value">Animation, VFX, SFX, Blender</div><div class="fc-detail">Pick the area you like most.</div></div>
+      <div class="fact-card"><div class="fc-label">Where</div><div class="fc-value">Office or online</div><div class="fc-detail">Coming to the office is your choice. You can work from home.</div></div>
+      <div class="fact-card"><div class="fc-label">Training</div><div class="fc-value">Free, online</div><div class="fc-detail">We teach you the software before the real work starts.</div></div>
+      <div class="fact-card"><div class="fc-label">Commitment</div><div class="fc-value">3-month agreement</div><div class="fc-detail">After training, you agree to work with us for 3 months. Please be sure before you say yes.</div></div>
+    </div>
   </div>
+</section>
+
+<section id="steps">
+  <h2>How it works</h2>
+  <p class="sub">Answer 2 quick questions. We will show your path and prepare your details to send to us.</p>
+  <div class="box flow">
+    <div class="bar"><i id="pb" style="width:33%"></i></div>
+    <form id="fm" novalidate>
+    <div id="s1" class="step">
+      <div class="q"><span class="qn">Question 1 of 2</span><h3>Do you have experience?</h3><p>Tap one option below.</p></div>
+      <div class="opts" role="radiogroup" aria-label="Experience">
+        <button type="button" class="opt" role="radio" aria-checked="false" data-x="experienced"><span class="rd"></span><span><b>Yes, I have experience</b><small>I have projects or practice work to show.</small></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-x="beginner"><span class="rd"></span><span><b>No, I am a beginner</b><small>I am new, but happy to learn.</small></span></button>
+      </div>
+      <div class="sticky-cta"><button type="button" class="cta" id="n1" disabled>Continue</button></div>
+    </div>
+    <div id="s2" class="step hide">
+      <div class="q"><span class="qn">Question 2 of 2</span><h3>Which field interests you most?</h3><p>Tap one option below.</p></div>
+      <div class="opts" role="radiogroup" aria-label="Field of interest">
+        <button type="button" class="opt" role="radio" aria-checked="false" data-f="Animation"><span class="rd"></span><span><b>Animation</b><small>Bring characters and scenes to life.</small></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-f="VFX"><span class="rd"></span><span><b>VFX</b><small>Visual effects for video and film.</small></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-f="SFX"><span class="rd"></span><span><b>SFX</b><small>Sound effects and audio.</small></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-f="Blender"><span class="rd"></span><span><b>Blender</b><small>3D modelling and design.</small></span></button>
+      </div>
+      <div class="sticky-cta"><button type="button" class="cta" id="n2" disabled>Continue</button></div>
+      <button type="button" class="back" data-b="1">&larr; Back</button>
+    </div>
+    <div id="s3" class="step hide">
+      <div class="q"><span class="qn">Last step</span><h3 id="rt"></h3><p>Here is what happens next, and the details we will receive.</p></div>
+      <div class="steps" id="pl"></div>
+      <div class="info hide" id="bond"><div class="t">Please note</div><p>A training session will be held for you. After attending, you will sign a <b>3-month bond agreement</b>, which means you agree to work with us for 3 months.</p></div>
+      <div class="form">
+        <label for="nm">Your name <em>required</em></label>
+        <input id="nm" name="name" type="text" placeholder="Type your full name" autocomplete="name" required>
+        <div id="pfw"><label for="pf">Link to your portfolio <em>optional</em></label>
+        <input id="pf" name="portfolio_url" type="text" placeholder="Paste a link to your work (if you have one)"></div>
+        <div class="sum"><div class="sh">Your details (what we receive)</div><dl id="dl"></dl></div>
+        <p class="err hide" id="er"></p>
+        <div class="sticky-cta"><button type="submit" class="cta">Submit my interest</button></div>
+      </div>
+      <button type="button" class="back" data-b="2">&larr; Back</button>
+    </div>
+    <div id="s4" class="step hide">
+      <div class="done"><div class="ck">&#10003;</div><h3>Your details are ready</h3><p id="dm">Copy the message below and reply to our message with it. We will share the next steps.</p></div>
+      <textarea id="msg" rows="7" readonly></textarea>
+      <div class="sticky-cta"><button type="button" class="cta" id="cp">Copy my message</button></div>
+      <p class="hint" id="ch"></p>
+    </div>
+    </form>
+  </div>
+</section>
+
+<section id="training" class="lk" data-sec="training">
+  <h2>About the training</h2>
+  <p class="sub">Learn the software with our team, step by step.</p>
+  <div class="box">
+    <div class="cols">
+      <div class="col"><span class="k">Cost</span><b>Free</b><p>No fees to join.</p></div>
+      <div class="col"><span class="k">Where</span><b>Online</b><p>Join from anywhere.</p></div>
+      <div class="col"><span class="k">Date and time</span><b>To be shared</b><p>We will message you soon.</p></div>
+    </div>
+    <div class="note"><p><b>Already have experience?</b> You get a short training.</p><p><b>Complete beginner?</b> We start from zero and teach you everything.</p></div>
+    <div class="note"><p>We pick a time when <b>everyone is free</b>, so nobody misses out.</p><p>Once you are selected, we send you the <b>start date and training link</b> directly.</p></div>
+  </div>
+</section>
+
+<section id="pending" class="lk" data-sec="pending">
+  <h2>Details we will share soon</h2>
+  <p class="sub">These are not decided yet. As soon as they are, we will message you directly.</p>
+  <div class="box pend">
+    <div class="pi"><div><b>Office location</b><small>Only needed if you choose to come in.</small></div><em>Not decided yet</em></div>
+    <div class="pi"><div><b>Working hours</b><small>The hours you will be working each day.</small></div><em>Not decided yet</em></div>
+    <div class="pi"><div><b>Start date</b><small>The day your internship begins.</small></div><em>Not decided yet</em></div>
+    <div class="pi"><div><b>Training date and time</b><small>When the online training takes place.</small></div><em>Not decided yet</em></div>
+    <div class="pi"><div><b>Training link</b><small>The link to join the online training.</small></div><em>Shared once selected</em></div>
+  </div>
+</section>
+
+<section id="faq" class="lk" data-sec="faq">
+  <h2>Questions, answered</h2>
+  <p class="sub">Short, clear answers to what people ask most.</p>
+  <div class="box">
+    <div class="fg">Money</div>
+    <div class="faq-item"><div class="faq-q">Do I have to pay anything to join?</div><div class="faq-a"><p><b>No.</b> Joining and the training are completely free.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Will I be paid?</div><div class="faq-a"><p><b>No.</b> This is an unpaid internship. There is no salary or stipend.</p></div></div>
+    <div class="fg">Experience</div>
+    <div class="faq-item"><div class="faq-q">Do I need experience?</div><div class="faq-a"><p><b>No.</b> If you have some experience, you get a short training. If you are a beginner, we teach you from zero.</p></div></div>
+    <div class="faq-item"><div class="faq-q">What should I send if I have experience?</div><div class="faq-a"><p>Your portfolio if you have one: any projects, practice work or samples that show what you can do. It is optional but helpful.</p></div></div>
+    <div class="fg">Commitment</div>
+    <div class="faq-item"><div class="faq-q">What is the 3-month bond?</div><div class="faq-a"><p>After you attend the training, you agree to work with us for <b>3 months</b>. Please be comfortable with this before you confirm.</p></div></div>
+    <div class="faq-item"><div class="faq-q">How long is the internship?</div><div class="faq-a"><p>3 months.</p></div></div>
+    <div class="fg">Place and time</div>
+    <div class="faq-item"><div class="faq-q">Do I have to come to the office?</div><div class="faq-a"><p><b>No.</b> Coming to the office is optional. You can work online.</p></div></div>
+    <div class="faq-item"><div class="faq-q">When does the training happen?</div><div class="faq-a"><p>The date and time are not fixed yet. We will choose a time when everyone is free and message you.</p></div></div>
+    <div class="faq-item"><div class="faq-q">When will I get the start date and training link?</div><div class="faq-a"><p>Once you are selected, we send both to you directly.</p></div></div>
+  </div>
+</section>
+
+<div class="go lk" data-sec="go">
+  <h2>Ready to join?</h2>
+  <p>Reply to our message to confirm, and we will share the next steps.</p>
 </div>
-
-<section id="fit">
-  <h2>Where are you today?</h2>
-  <p class="sub">One quick question. Choose the answer that fits you best.</p>
-  <div class="panel">
-    <label for="lvl">Do you know the basics, or are you here to learn?</label>
-    <div class="sel"><select id="lvl">
-      <option value="">Choose one</option>
-      <option value="1">I have experience with my mini projects. Only a few basics.</option>
-      <option value="2">No, I’m new, but I can learn if you teach.</option>
-    </select></div>
-    <div id="out" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="training">
-  <h2>About the training.</h2>
-  <p class="sub">Learn the software with the team: features, how it works, and how to use it in practice.</p>
-  <div class="fan">
-    <div class="f" data-s="1"><span class="k">Cost</span><div><b>Free</b><p>No fees to join.</p></div></div>
-    <div class="f" data-s="0"><span class="k">Format</span><div><b>Online</b><p>Join from wherever you are.</p></div></div>
-    <div class="f" data-s="2"><span class="k">Date and time</span><div><b>Released soon</b><p>Announced shortly.</p></div></div>
-  </div>
-  <div class="note lv"><span class="dot" style="background:var(--blue)"></span><div><p><b>Already have experience?</b> We will provide a small training.</p><p><b>Complete fresher?</b> We will provide the training from zero.</p></div></div>
-  <div class="note"><span class="dot"></span><div>
-    <p>We will make sure the time is fixed <b>when everyone is free</b> and can spend it with us.</p>
-    <p>Once you are selected, the <b>start date and training link</b> will be provided to you directly.</p>
-  </div></div>
-</section>
 <footer>Varshan Studios · All rights reserved</footer>
 </div>
 
 <script>
-var BOND='<div class="bond reveal"><div class="t"><i>!</i>Bond</div><p>If you attend the training, you will be asked to agree to a <b>bond</b>: you agree to <b>work here for the next 3 months</b>.</p></div>';
-var PROJ='<div class="proj reveal">You can take part in the <b>real-world project</b> along with the learning with us.</div>';
-var RES={"1":'<div class="msg reveal">Great, let’s talk about the bond and real-world projects.<small>Since you already have experience, we will provide a <b>small training</b>.</small></div>'+PROJ+BOND,
-"2":'<div class="msg reveal">We will provide training in the software, <b>starting from zero</b>.<small>You are completely new, so no experience is needed. We will teach you from the very beginning.</small></div>'+BOND};
-var sel=document.getElementById('lvl'),out=document.getElementById('out');
-sel.addEventListener('change',function(){out.innerHTML=RES[sel.value]||''});
-document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){
-  document.getElementById(a.getAttribute('data-go')).scrollIntoView({behavior:'smooth',block:a.getAttribute('data-go')==='home'?'start':'center'});
-  document.querySelectorAll('#pill a').forEach(function(p){p.classList.toggle('on',p===a)});
-})});
-document.querySelectorAll('.c').forEach(function(c,i){c.style.transitionDelay=(i*.12)+'s'});
-var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25}):null;
-document.querySelectorAll('.cards,.fan').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
-(function(){var fan=document.querySelector('.fan'),cards=[].slice.call(fan.querySelectorAll('.f')),r=0,base=[1,0,2],started=false;
-var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function set(){cards.forEach(function(c,i){c.setAttribute('data-s',(base[i]+r)%3)})}
-function go(){if(started||calm||!fan.classList.contains('in'))return;started=true;setTimeout(function(){fan.classList.add('run');setInterval(function(){r=(r+1)%3;set()},3000)},3600)}
-new MutationObserver(go).observe(fan,{attributes:true,attributeFilter:['class']});go();
-})();
-function anim(cv,full,rgb,k,am){
- var x=cv.getContext('2d'),W,H,D,N,S,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- function R(a,b){return a+Math.random()*(b-a)}
- function init(){var p=cv.parentNode,dpr=Math.min(devicePixelRatio||1,2),i;
-  W=full?innerWidth:p.clientWidth;H=full?innerHeight:p.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-  var a=W*H;D=[];for(i=0;i<Math.min(110,a/15000*k);i++)D.push({x:R(0,W),y:R(0,H),v:R(.2,.6),c:Math.random()<.5?'0':'1',s:R(12,22),a:R(.12,.3)*am});
-  N=[];for(i=0;i<Math.max(8,Math.min(28,a/42000*k));i++)N.push({x:R(0,W),y:R(0,H),vx:R(-.25,.25),vy:R(-.25,.25)});
-  S=[];for(i=0;i<7;i++)S.push({x:R(0,W),y:R(0,H),r:R(22,60),a:R(0,6.28),va:R(-.004,.004),vx:R(-.15,.15),vy:R(-.12,.12),t:i%3});
- }
- function shape(s){x.save();x.translate(s.x,s.y);x.rotate(s.a);x.strokeStyle='rgba('+rgb+','+(.24*am)+')';x.lineWidth=1.5;x.beginPath();
-  if(s.t===0)x.arc(0,0,s.r,0,6.283);else if(s.t===1){for(var k=0;k<3;k++){var an=k*2.094-1.57;x.lineTo(Math.cos(an)*s.r,Math.sin(an)*s.r)}x.closePath()}else x.rect(-s.r*.7,-s.r*.7,s.r*1.4,s.r*1.4);
-  x.stroke();x.restore()}
- function frame(){x.clearRect(0,0,W,H);var i,j,d,a,b,dx,dy,L;
-  for(i=0;i<S.length;i++){d=S[i];if(!reduce){d.x+=d.vx;d.y+=d.vy;d.a+=d.va;if(d.x<-80)d.x=W+80;if(d.x>W+80)d.x=-80;if(d.y<-80)d.y=H+80;if(d.y>H+80)d.y=-80}shape(d)}
-  for(i=0;i<N.length;i++){a=N[i];if(!reduce){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
-   for(j=i+1;j<N.length;j++){b=N[j];dx=a.x-b.x;dy=a.y-b.y;L=Math.sqrt(dx*dx+dy*dy);if(L<170){x.strokeStyle='rgba('+rgb+','+(.28*am*(1-L/170)).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
-   x.fillStyle='rgba('+rgb+','+(.4*am)+')';x.beginPath();x.arc(a.x,a.y,2.4,0,6.283);x.fill()}
-  for(i=0;i<D.length;i++){d=D[i];if(!reduce){d.y+=d.v;if(Math.random()<.004)d.c=d.c==='0'?'1':'0';if(d.y>H+24){d.y=-24;d.x=R(0,W)}}
-   x.font=d.s+'px ui-monospace,Menlo,Consolas,monospace';x.fillStyle='rgba('+rgb+','+d.a+')';x.fillText(d.c,d.x,d.y)}
-  if(!reduce)requestAnimationFrame(frame)}
- init();frame();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){init();if(reduce)frame()},150)});
+/* ============================================================
+   GOOGLE SHEETS SETUP
+   1. Create a Google Sheet with headers: Timestamp, Name, Experience,
+      Field, Portfolio, BondAcknowledged
+   2. Extensions > Apps Script, paste the doPost code from the
+      instructions below the script
+   3. Deploy > New deployment > Web app
+      - Execute as: Me
+      - Who has access: Anyone
+   4. Copy the Web app URL and paste it below
+   ============================================================ */
+var SUBMIT_URL=''; // <-- PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+
+var D={experience:'',field_of_interest:''},$=function(i){return document.getElementById(i)};
+
+/* Step navigation */
+function show(n){
+  [1,2,3,4].forEach(function(i){$('s'+i).classList.toggle('hide',i!==n)});
+  $('pb').style.width=Math.min(n,3)*33.3+'%';
+  if(n===4)$('pb').style.width='100%';
+  var flow=document.querySelector('.flow');
+  if(flow){var r=flow.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight){flow.scrollIntoView({behavior:'smooth',block:'start'})}}
 }
-anim(document.getElementById('hc'),false,'255,255,255',1.2,1);
-anim(document.getElementById('bg'),true,'10,71,232',.5,.7);
+
+/* UNLOCK: training/pending/faq only after step 4 (submission complete) */
+function unlock(){
+  var showSections = D.experience && D.field_of_interest && $('s4').classList.contains('hide')===false;
+  document.querySelectorAll('[data-sec]').forEach(function(el){
+    var sec = el.dataset.sec;
+    el.classList.toggle('on', showSections);
+  });
+}
+
+function pick(sel,key,btn){
+  document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-checked',b===btn)});
+  D[key]=btn.dataset.x||btn.dataset.f;
+}
+document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){pick('[data-x]','experience',b);$('n1').disabled=false;unlock()}});
+document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){pick('[data-f]','field_of_interest',b);$('n2').disabled=false}});
+document.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){show(+b.dataset.b);unlock()}});
+
+function data(){
+  var e=D.experience==='experienced';
+  return {
+    name:$('nm').value.trim(),
+    experience:D.experience,
+    field_of_interest:D.field_of_interest,
+    portfolio_url:e?$('pf').value.trim():'',
+    bond_agreement_acknowledged:!e,
+    submitted_at:new Date().toISOString()
+  };
+}
+function sum(){
+  var d=data(),e=d.experience==='experienced',
+      r=[['Name',d.name||'Not entered yet'],['Experience',e?'Has experience':'Beginner'],['Field of interest',d.field_of_interest]];
+  if(e)r.push(['Portfolio',d.portfolio_url||'Not provided (optional)']);
+  else r.push(['Bond agreement','Will be signed after training']);
+  $('dl').innerHTML=r.map(function(x){return '<div><dt>'+x[0]+'</dt><dd></dd></div>'}).join('');
+  [].forEach.call($('dl').querySelectorAll('dd'),function(el,i){el.textContent=r[i][1]});
+}
+function st(a){
+  return a.map(function(x){
+    return '<div class="st'+(x[2]?' done':'')+'"><i>'+(x[2]?'\u2713':x[3])+'</i><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>';
+  }).join('');
+}
+
+$('n1').onclick=function(){show(2)};
+$('n2').onclick=function(){
+  var e=D.experience==='experienced',F=D.field_of_interest;
+  $('rt').textContent=e?'Your path: '+F+' with experience':'Your path: '+F+' for beginners';
+  $('pl').innerHTML=e?st([
+    ['Show your work','Share your portfolio if you have one. It is optional but helps.',0,1],
+    ['Get selected','We look at your experience and choose people who are a good fit.',0,2],
+    ['Complete the internship','Do a short training, work on real projects, and finish your 3 months.',0,3]
+  ]):st([
+    ['Show your interest','You chose '+F+'. That is all we need to start.',1],
+    ['Tell us what you like','Your field of interest: '+F+'.',1],
+    ['Join the training','We invite you to a training session.',0,3]
+  ]);
+  $('bond').classList.toggle('hide',e);
+  $('pfw').classList.toggle('hide',!e);
+  sum();
+  show(3);
+};
+$('nm').oninput=sum;$('pf').oninput=sum;
+
+function text(d){
+  var t='Hi, I am '+d.name+'. I would like to join the Varshan Studios internship.\nExperience: '+(d.experience==='experienced'?'I have experience':'I am a beginner')+'\nField of interest: '+d.field_of_interest;
+  if(d.portfolio_url)t+='\nPortfolio: '+d.portfolio_url;
+  return t+'\nI understand this is a free, unpaid 3-month internship'+(d.experience==='beginner'?', and that a 3-month bond agreement follows the training.':'.');
+}
+
+$('fm').onsubmit=function(ev){
+  ev.preventDefault();
+  var d=data(),er=$('er');
+  if(!d.name){er.textContent='Please enter your name.';er.classList.remove('hide');return}
+  er.classList.add('hide');
+  $('msg').value=text(d);
+
+  if(SUBMIT_URL){
+    var btn=ev.target.querySelector('button[type="submit"]');
+    btn.disabled=true;btn.textContent='Submitting...';
+    fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(){
+        $('dm').textContent='We received your details. We will message you with the next steps.';
+        btn.disabled=false;btn.textContent='Submit my interest';
+      })
+      .catch(function(){
+        $('dm').textContent='We could not send it automatically. Please copy the message below and reply to our message with it.';
+        btn.disabled=false;btn.textContent='Submit my interest';
+      });
+  }
+
+  show(4);
+  unlock(); // NOW unlock pending/training/faq
+};
+
+$('cp').onclick=function(){
+  var m=$('msg');m.select();m.setSelectionRange(0,99999);
+  var ok=false;
+  try{ok=document.execCommand('copy')}catch(e){}
+  if(navigator.clipboard&&!ok){navigator.clipboard.writeText(m.value).then(function(){ok=true;$('ch').textContent='Copied. Now reply to our message with it.'}).catch(function(){})}
+  $('ch').textContent=ok?'Copied. Now reply to our message with it.':'Please select the message above and copy it.';
+};
+
+/* Interactive FAQ accordion */
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click',function(){
+    var item=this.parentElement;
+    var wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open')});
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+
+/* Scroll reveal */
+(function(){
+  var sel='.eyebrow-glow,h1,.lead,.chips,section>h2,section>.sub,.fact-card,.flow,.col,.note,.pi,.fg,.faq-item,.go',
+      els=[].slice.call(document.querySelectorAll(sel));
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){
+    var sib=[].indexOf.call(el.parentNode.children,el);
+    el.classList.add('rv');
+    el.style.transitionDelay=(Math.min(sib,6)*60)+'ms';
+    io.observe(el);
+  });
+})();
 </script>
+
+<!-- ============================================================
+     GOOGLE APPS SCRIPT — paste this into your Sheet's Apps Script
+     (Extensions > Apps Script), then deploy as Web App.
+     ============================================================
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
+    sheet.appendRow([
+      new Date(),
+      data.name || '',
+      data.experience || '',
+      data.field_of_interest || '',
+      data.portfolio_url || '',
+      data.bond_agreement_acknowledged || ''
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({result:'success'}))
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeader('Access-Control-Allow-Origin','*');
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({result:'error',message:err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON)
+      .setHeader('Access-Control-Allow-Origin','*');
+  }
+}
+============================================================ -->
 </body>
 </html>
